@@ -105,7 +105,7 @@
   "wallapop": 0
  },
  "meta": {
-  "last_run": "2026-11-28T19:48:14+01:00"
+  "last_run": "2026-11-28T20:52:58+01:00"
  },
  "recent_alerts": {
   "case_atx_alt|new": {
@@ -141,6 +141,7 @@
   "262684c56b364ade": 1795873415,
   "27a6048959ab5cb3": 1795873412,
   "2820f5fef473e789": 1795873411,
+  "2875a42fecef9942": 1795895718,
   "28c1a0fa79e43d3c": 1795873413,
   "294e558f512010a3": 1795873411,
   "29ff45100fbfb6c4": 1795873411,
@@ -254,14 +255,14 @@
   "MTTVIDEO": 70690,
   "MVOfferte": 22457,
   "OffertebyWalterinho": 85,
-  "SalottoTech": 322422,
+  "SalottoTech": 322442,
   "assemblarepconline": 23903,
-  "bestbuyHD": 72909,
-  "codici_sconto": 47832,
+  "bestbuyHD": 72910,
+  "codici_sconto": 47837,
   "essedihardware_offerte": 68960,
   "gizdeals": 207046,
-  "prodigeekOfferte": 28216,
-  "prophecytechofferte": 52489,
+  "prodigeekOfferte": 28217,
+  "prophecytechofferte": 52490,
   "trackdrop": 5079,
   "vereoffertetech": 58676
  }
