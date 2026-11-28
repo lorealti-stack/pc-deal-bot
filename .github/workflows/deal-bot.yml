@@ -2,9 +2,8 @@ name: PC Deal Bot
 
 on:
   schedule:
-    # Ogni 2 ore al minuto 12 (~360-720 min/mese, per convivere nei 2000 min gratis coi repo privati).
-    # Se rendi il repo pubblico (minuti illimitati) puoi mettere "7,37 * * * *" (ogni 30 min).
-    - cron: "12 */2 * * *"
+    # Repo pubblico = minuti illimitati: controllo ogni 30 minuti (UTC).
+    - cron: "7,37 * * * *"
   workflow_dispatch:
     inputs:
       mode:

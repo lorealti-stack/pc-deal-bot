@@ -1,10 +1,9 @@
 # =====================================================================
-#  PC Deal Bot – configurazione
-#  Modifica le soglie (max_new / max_used) in base a quanto vuoi spendere.
-#  Soglie iniziali ~10-15% sotto i prezzi medi IT di fine nov 2026 (es. B580 nuova 400-490 EUR,
-#  B760M-P DDR4 ~100 EUR, NV3 1TB 127-135 EUR, RX 6700 XT usata 250-350 EUR).
+#  PC Deal Bot – configurazione (modalità "affare assurdo" / sniper)
+#  Soglie tarate ~30-45% sotto i prezzi standard IT di fine novembre 2026
+#  (Idealo/Amazon), così suona solo su vere bombe, errori di prezzo o affaroni usati.
 #  max_new  = prezzo massimo per NUOVO da negozio (con garanzia)
-#  max_used = prezzo massimo per USATO / privati (Vinted, eBay usato)
+#  max_used = prezzo massimo per USATO / privati (Vinted, Wallapop, eBay usato)
 #  I prezzi includono già spedizione quando la fonte la fornisce.
 # =====================================================================
 
@@ -14,7 +13,7 @@ sources:            # metti false per spegnere una fonte
   vinted: true
   wallapop: true           # priorità ritiro Milano/Lombardia o spedizione Wallapop
   ldlc: true               # negozio hardware EU/IT (nuovo con garanzia)
-  mediaworld: true         # ricerca diretta sul catalogo MediaWorld.it
+  mediaworld: false        # bloccato con 403 dagli IP cloud di GitHub; usabile solo in locale
   ebay: true               # si attiva solo se ci sono i secret EBAY_CLIENT_ID/EBAY_CLIENT_SECRET
   shops: true              # usa la lista shop_urls in fondo
 
@@ -85,22 +84,22 @@ categories:
   # NB: niente "pc"/"desktop" negli exclude: i titoli Amazon dicono spesso "processore per desktop", "per PC".
   # I PC assemblati si riconoscono perché nominano altri componenti (RTX, i5, RAM+SSD...).
   cpu:
-    min_price: 50
+    min_price: 40
     exclude: ['\b(notebook|laptop|mini ?pc|workstation|assemblato|preassemblato)\b', '\b(rtx|gtx)\b|\brx ?\d{4}\b|\barc b\d{3}\b', '\bram\b.*\bssd\b|\bssd\b.*\bram\b']
   mobo:
-    min_price: 35
+    min_price: 25
     exclude: ['\b(notebook|laptop|assemblato|preassemblato)\b', '\bi[3579][ -]?\d{4,5}\w*\b|\brtx\b', '\bitx\b|b760i']
   psu:
-    min_price: 20
+    min_price: 15
     exclude: ['\b(cav[oi]|cable|sleeved|prolunga)\b']
   cooler:
-    min_price: 8
+    min_price: 5
     exclude: ['\bi[3579][ -]?\d{4,5}\w*\b|\b(ryzen|rtx)\b']
   ssd:
-    min_price: 40
+    min_price: 30
     exclude: ['\b(notebook|laptop|assemblato|preassemblato)\b', '\bi[3579][ -]?\d{4,5}\w*\b|\b(ryzen|rtx)\b', '\b(2|4) ?tb\b', '\b(256|500|512) ?gb\b']
   case:
-    min_price: 20
+    min_price: 15
     exclude: ['\b(cpu|i5|i7|ryzen|rtx|rx ?\d{4})\b']
   gpu:
     min_price: 100
@@ -112,29 +111,29 @@ products:
     name: Intel Core i5-14400F
     category: cpu
     match_any: ['\b(i5[ -]?)?14400f?\b']
-    max_new: 125
-    max_used: 100
+    max_new: 95
+    max_used: 70
     queries: ['i5 14400f']
   - id: i5_13400f
     name: Intel Core i5-13400F (alternativa)
     category: cpu
     match_any: ['\b(i5[ -]?)?13400f?\b']
-    max_new: 110
-    max_used: 90
+    max_new: 85
+    max_used: 65
     queries: ['i5 13400f']
   - id: i5_13500_14500
     name: Intel Core i5-13500 / i5-14500 (alternativa superiore)
     category: cpu
     match_any: ['\b(i5[ -]?)?(13500|14500)\b']
-    max_new: 140
-    max_used: 115
+    max_new: 110
+    max_used: 85
     queries: ['i5 14500']
   - id: i5_12400f
     name: Intel Core i5-12400F (alternativa economica)
     category: cpu
     match_any: ['\b(i5[ -]?)?12400f?\b']
-    max_new: 95
-    max_used: 75
+    max_new: 75
+    max_used: 55
     queries: ['i5 12400f']
     ldlc: false
     mediaworld: false
@@ -145,16 +144,16 @@ products:
     category: mobo
     match_any: ['b760m[ -]?p\b']
     match_all: ['ddr4|\bd4\b']
-    max_new: 85
-    max_used: 65
+    max_new: 60
+    max_used: 42
     queries: ['msi b760m-p ddr4']
   - id: b760m_ddr4_alt
     name: Scheda B760M DDR4 4 slot (alternativa)
     category: mobo
     match_any: ['b760m[ -]?a\b', 'b760m ds3h', 'b760m aorus elite', 'b760m[ -]?plus', 'b760m pro rs']
     match_all: ['ddr4|\bd4\b']
-    max_new: 95
-    max_used: 70
+    max_new: 68
+    max_used: 48
     queries: ['b760m ddr4']
     wallapop: false
     ldlc: false
@@ -165,15 +164,15 @@ products:
     name: MSI MAG A650BN 650W Bronze
     category: psu
     match_any: ['a650bn']
-    max_new: 50
-    max_used: 35
+    max_new: 40
+    max_used: 25
     queries: ['msi a650bn']
   - id: psu_650_alt
     name: Alimentatore 650W Bronze/Gold (alternativa)
     category: psu
     match_any: ['\bcx650f?\b', 'mwe 650', '\brm650e?\b', 'system power 10.*650', 'a650gl']
-    max_new: 55
-    max_used: 38
+    max_new: 42
+    max_used: 28
     queries: ['alimentatore 650w bronze']
     vinted: false
     wallapop: false
@@ -185,15 +184,15 @@ products:
     name: Thermalright Assassin X 120 Refined SE
     category: cooler
     match_any: ['assassin x ?120']
-    max_new: 17
-    max_used: 12
+    max_new: 13
+    max_used: 8
     queries: ['thermalright assassin x 120']
   - id: cooler_alt
     name: Dissipatore Thermalright/DeepCool (alternativa)
     category: cooler
     match_any: ['peerless assassin 120', 'phantom spirit 120', 'deepcool ak400']
-    max_new: 30
-    max_used: 22
+    max_new: 22
+    max_used: 15
     queries: ['thermalright peerless assassin 120']
     ldlc: false
     mediaworld: false
@@ -204,24 +203,24 @@ products:
     category: ssd
     match_any: ['\bnv3\b']
     match_all: ['\b1 ?tb\b|1000 ?gb']
-    max_new: 110
-    max_used: 85
+    max_new: 65
+    max_used: 45
     queries: ['kingston nv3 1tb']
   - id: ssd_p3plus_1tb
     name: Crucial P3 Plus 1TB
     category: ssd
     match_any: ['p3 ?plus']
     match_all: ['\b1 ?tb\b|1000 ?gb']
-    max_new: 110
-    max_used: 85
+    max_new: 65
+    max_used: 45
     queries: ['crucial p3 plus 1tb']
   - id: ssd_1tb_alt
     name: SSD NVMe 1TB (alternativa)
     category: ssd
     match_any: ['\bp310\b', '\bsn5000\b', '\bsn770\b', '\bsn580\b', '\bsn7100\b', '\bsn850x\b', '990 evo', '990 pro', '980 pro', '\bt500\b', 'fury renegade', '\bmp44l\b', 'exceria plus', 'p5 plus', '\bnm790\b', '\bkc3000\b']
     match_all: ['\b1 ?tb\b|1000 ?gb']
-    max_new: 110
-    max_used: 85
+    max_new: 68
+    max_used: 50
     queries: ['ssd nvme 1tb']
     vinted: false
     wallapop: false
@@ -233,29 +232,29 @@ products:
     name: DeepCool CC560 / CC560 V2
     category: case
     match_any: ['cc560']
-    max_new: 50
-    max_used: 35
+    max_new: 40
+    max_used: 25
     queries: ['deepcool cc560']
   - id: case_s25w
     name: Sharkoon S25-W
     category: case
     match_any: ['\bs25[ -]?w\b']
-    max_new: 55
-    max_used: 40
+    max_new: 35
+    max_used: 20
     queries: ['sharkoon s25-w']
   - id: case_h5flow
     name: NZXT H5 Flow
     category: case
     match_any: ['h5 flow']
-    max_new: 75
-    max_used: 55
+    max_new: 50
+    max_used: 35
     queries: ['nzxt h5 flow']
   - id: case_atx_alt
     name: Case ATX airflow (alternativa)
     category: case
     match_any: ['4000d airflow', 'air 903', 'xt pro\b', 'mag forge (100r|112r|120a|320r)', 'pop air']
-    max_new: 55
-    max_used: 35
+    max_new: 40
+    max_used: 25
     queries: ['corsair 4000d airflow']
     vinted: false
     wallapop: true
@@ -265,15 +264,15 @@ products:
     name: Intel Arc B580 12GB
     category: gpu
     match_any: ['\bb580\b']
-    max_new: 380
-    max_used: 310
+    max_new: 250
+    max_used: 190
     queries: ['arc b580']
   - id: gpu_6700xt
     name: Sapphire/AMD RX 6700 XT 12GB
     category: gpu
     match_any: ['6700 ?xt']
-    max_new: 330
-    max_used: 250
+    max_new: 240
+    max_used: 175
     queries: ['rx 6700 xt']
     ldlc: false
     mediaworld: false
@@ -281,15 +280,15 @@ products:
     name: GPU AMD alternativa (6750 XT / 6800 / 7600 XT / 9060 XT 16GB)
     category: gpu
     match_any: ['6750 ?xt', 'rx ?6800\b', '7600 ?xt', '9060 ?xt.*16 ?gb|16 ?gb.*9060 ?xt']
-    max_new: 380
-    max_used: 280
+    max_new: 260
+    max_used: 200
     queries: ['rx 6750 xt', 'rx 7600 xt']
   - id: gpu_alt_other
     name: GPU alternativa (Arc B570 / RTX 3060 12GB / RTX 5060)
     category: gpu
     match_any: ['\bb570\b', '\b3060\b(?!\s?ti).*12 ?gb|12 ?gb.*\b3060\b(?!\s?ti)', '\b5060\b(?!\s?ti)']
-    max_new: 300
-    max_used: 230
+    max_new: 210
+    max_used: 155
     queries: ['arc b570', 'rtx 3060 12gb']
     ldlc: false
     mediaworld: false
