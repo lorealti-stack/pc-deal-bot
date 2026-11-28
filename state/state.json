@@ -1,0 +1,254 @@
+{
+ "best": {
+  "b760m_p_ddr4": {
+   "date": "2026-11-28",
+   "price": 68.95,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/10882646840-msi-pro-b760m-p-ddr4"
+  },
+  "case_atx_alt": {
+   "date": "2026-11-28",
+   "price": 47.25,
+   "source": "Telegram @assemblarepconline",
+   "url": "https://link.amazon/B02denGxK"
+  },
+  "case_cc560": {
+   "date": "2026-11-28",
+   "price": 53.2,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/8055773162-gabinete-deepcool-cc560-argb-v2"
+  },
+  "case_h5flow": {
+   "date": "2026-11-28",
+   "price": 58.45,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/10871983529-boitier-nzxt-h5-flow"
+  },
+  "case_s25w": {
+   "date": "2026-11-28",
+   "price": 30.0,
+   "source": "Wallapop",
+   "url": "https://it.wallapop.com/item/sharkoon-s25-w-usb-3-0-con-ventana-negra-000147-1150649274"
+  },
+  "cooler_alt": {
+   "date": "2026-11-28",
+   "price": 20.0,
+   "source": "Wallapop",
+   "url": "https://it.wallapop.com/item/disdipador-thermalright-peerless-assassin-120-mini-1076747220"
+  },
+  "cooler_assassin_x120": {
+   "date": "2026-11-28",
+   "price": 12.0,
+   "source": "Wallapop",
+   "url": "https://it.wallapop.com/item/disipador-cpu-thermalright-assassin-x-120-se-1326175106"
+  },
+  "gpu_6700xt": {
+   "date": "2026-11-28",
+   "price": 325.15,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/10995376585-scheda-video-msi-radeon-rx-6700-xt-gaming-x-12gb-gddr6"
+  },
+  "gpu_alt_amd": {
+   "date": "2026-11-28",
+   "price": 357.7,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/10454616981-rx-6750-xt"
+  },
+  "gpu_alt_other": {
+   "date": "2026-11-28",
+   "price": 328.28,
+   "source": "Telegram @trackdrop",
+   "url": "https://www.amazon.it/dp/B0972D2R41/?smid=A1HO9729ND375Y&m=A1HO9729ND375Y&aod=1&tag=trackdrop-21"
+  },
+  "i5_12400f": {
+   "date": "2026-11-28",
+   "price": 85.0,
+   "source": "Wallapop",
+   "url": "https://it.wallapop.com/item/intel-core-i5-12400f-2-5-ghz-1320973964"
+  },
+  "i5_13500_14500": {
+   "date": "2026-11-28",
+   "price": 290.95,
+   "source": "LDLC",
+   "url": "https://www.ldlc.com/it-it/scheda/PB00587623.html"
+  },
+  "i5_14400f": {
+   "date": "2026-11-28",
+   "price": 120.0,
+   "source": "Wallapop",
+   "url": "https://it.wallapop.com/item/intel-core-i5-14400f-1174735470"
+  },
+  "psu_650_alt": {
+   "date": "2026-11-28",
+   "price": 44.9,
+   "source": "Telegram @vereoffertetech",
+   "url": "https://amzlink.to/az0Bosdqzgy59"
+  },
+  "psu_a650bn": {
+   "date": "2026-11-28",
+   "price": 32.2,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/8543497712-bonjour-je-vend-mon-alimentation-msi-mag-a650bn-jamais-utilise-il-y-a-pas-la-boite-dorigine"
+  },
+  "ssd_nv3_1tb": {
+   "date": "2026-11-28",
+   "price": 90.0,
+   "source": "Wallapop",
+   "url": "https://it.wallapop.com/item/ssd-kingston-nv3-1tb-nvme-m-2-pcie-4-0-como-nuevo-1226411482"
+  }
+ },
+ "fail": {
+  "ldlc": 0,
+  "mediaworld": 1,
+  "telegram_web": 0,
+  "vinted": 0,
+  "wallapop": 0
+ },
+ "meta": {
+  "last_run": "2026-11-28T14:41:06+01:00"
+ },
+ "recent_alerts": {
+  "case_atx_alt|new": {
+   "has_coupon": false,
+   "price": 47.25,
+   "ts": 1795873414
+  },
+  "case_h5flow|new": {
+   "has_coupon": false,
+   "price": 74.5,
+   "ts": 1795873415
+  },
+  "psu_650_alt|new": {
+   "has_coupon": false,
+   "price": 44.9,
+   "ts": 1795873414
+  }
+ },
+ "seen": {
+  "020134fc05fc8b23": 1795873411,
+  "032f60f091ff14a6": 1795873411,
+  "074e83b381cce11b": 1795873412,
+  "088aed53c86fc321": 1795873411,
+  "0f348886abb0a807": 1795873411,
+  "138a99a1d2a8fc47": 1795873411,
+  "13e601e217166403": 1795873415,
+  "16f9ec0cf80cfbe6": 1795873411,
+  "1be27ccb94a3d9f4": 1795873412,
+  "1d09588416adca37": 1795873414,
+  "1fd784b97e2f19a3": 1795873411,
+  "20aa71e94cd771f2": 1795873411,
+  "262684c56b364ade": 1795873415,
+  "27a6048959ab5cb3": 1795873412,
+  "2820f5fef473e789": 1795873411,
+  "28c1a0fa79e43d3c": 1795873413,
+  "294e558f512010a3": 1795873411,
+  "29ff45100fbfb6c4": 1795873411,
+  "2e9f084a57720c33": 1795873415,
+  "2fccfd55c7088bbb": 1795873415,
+  "316513e94697de62": 1795873411,
+  "317e9efeb3276c99": 1795873413,
+  "32a48f1fd8491c6d": 1795873411,
+  "3348fe131790d98e": 1795873411,
+  "335e81293cc6a008": 1795873413,
+  "36a9fc69ff73b974": 1795873411,
+  "37a58071e556fce9": 1795873414,
+  "3a9fe0cd2ee5cd4f": 1795873411,
+  "3eac3f6b4b4aada4": 1795873411,
+  "3fcb3f65eba10ddb": 1795873411,
+  "40195897e036aa2e": 1795873414,
+  "46d196e5de2e4f2b": 1795873415,
+  "4becce02de2b3c81": 1795873414,
+  "4c59f4291510dae2": 1795873411,
+  "4fb4ff96b65350a3": 1795873411,
+  "50b75e8ee400b805": 1795873414,
+  "51e651991c67d0cc": 1795873411,
+  "51e9600494a04e32": 1795873411,
+  "535ba6c670befa52": 1795873415,
+  "540ee173df348f45": 1795873414,
+  "571eb3f01dd4b190": 1795873415,
+  "57aa23d57ce98f2d": 1795873415,
+  "59e99ae5c6dc20bb": 1795873411,
+  "5c414680a00bd94f": 1795873412,
+  "5c587adc43516007": 1795873411,
+  "5fa06c76c86d5a2b": 1795873414,
+  "64f1fcf76cb825ec": 1795873415,
+  "6ac64b6176f51d4f": 1795873411,
+  "6af64e70d9e40a07": 1795873412,
+  "700fb683c87b11ca": 1795873415,
+  "714958dd42c2fd31": 1795873415,
+  "7312b20f5a78b3d4": 1795873413,
+  "75aa28986e8c2bc8": 1795873411,
+  "760b14e2b80e6696": 1795873412,
+  "787c05b53d37c41f": 1795873412,
+  "79b821b9ced03879": 1795873415,
+  "7a132deabff58e22": 1795873414,
+  "7d68d414b3ff52bc": 1795873411,
+  "826ba4780eeb772f": 1795873411,
+  "82dbc491239b7e66": 1795873412,
+  "85954f4b82a8c833": 1795873414,
+  "8b1ee28350a44a84": 1795873412,
+  "8bdd3f6185841c46": 1795873411,
+  "8d10a296904262d5": 1795873411,
+  "97988095672958a6": 1795873415,
+  "99452fddbe485360": 1795873411,
+  "a2b28ce48cb12a4d": 1795873411,
+  "a2df0fb598b26b99": 1795873411,
+  "a40d492ee09f119b": 1795873415,
+  "a46ef418ddc23a5f": 1795873411,
+  "a4ae3ed521e50f5f": 1795873413,
+  "a5dca8905228463b": 1795873411,
+  "aa698b7edf238168": 1795873411,
+  "ae9ba767e2bf8226": 1795873415,
+  "b35d9e5d5ee412fb": 1795873415,
+  "b5a10305e1ca6440": 1795873415,
+  "b5d45079b4aebec0": 1795873413,
+  "b64fba617574385b": 1795873414,
+  "b685e164b5084e32": 1795873414,
+  "b6d88769500646a1": 1795873412,
+  "b8ccda9e60b50a4e": 1795873415,
+  "b8e3d10088ed304d": 1795873415,
+  "c567f17ce40a98c8": 1795873412,
+  "cbf612bc86afcf1f": 1795873411,
+  "cd2ae3cc9a966bae": 1795873415,
+  "cdedb6a883f6980a": 1795873415,
+  "d239b646e2c2e3f0": 1795873414,
+  "d4cc9aea587f1213": 1795873411,
+  "d8c3d0e6e7989b9d": 1795873413,
+  "d8e0734e6be5d687": 1795873413,
+  "d8f18a2975c67b22": 1795873415,
+  "d993893dcb2cb944": 1795873414,
+  "db2c49ad7572235c": 1795873411,
+  "db5dfe7711a208ca": 1795873411,
+  "dd07865ae06e4a51": 1795873411,
+  "ea042fc2056e6ba2": 1795873412,
+  "ea48842eb50dc55a": 1795873412,
+  "eb13a03045115993": 1795873415,
+  "ebee3150e1fe69eb": 1795873411,
+  "ebff47c83f0be425": 1795873415,
+  "efe4b4323e4ffd52": 1795873412,
+  "f17607811cef2b8b": 1795873412,
+  "f1b8b3fc2c19d6b2": 1795873415,
+  "f1c9d0b5d7cc0dfd": 1795873414,
+  "f42e2f079a60a942": 1795873411,
+  "f4b7fc909fd85f16": 1795873414,
+  "f82b6865bb1bca9f": 1795873411,
+  "fb3101576dfcceb5": 1795873415,
+  "fc22bbcfeeaef0da": 1795873411,
+  "fe6453fa66893962": 1795873412
+ },
+ "tg_last": {
+  "MTTVIDEO": 70685,
+  "MVOfferte": 22456,
+  "OffertebyWalterinho": 83,
+  "SalottoTech": 322340,
+  "assemblarepconline": 23896,
+  "bestbuyHD": 72902,
+  "codici_sconto": 47812,
+  "essedihardware_offerte": 68954,
+  "gizdeals": 207045,
+  "prodigeekOfferte": 28210,
+  "prophecytechofferte": 52474,
+  "trackdrop": 5068,
+  "vereoffertetech": 58674
+ }
+}
