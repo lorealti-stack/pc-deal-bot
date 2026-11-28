@@ -40,13 +40,16 @@ def detect_store(url: str, source: str) -> str:
     return source
 
 
-def format_alert(listing, target, prev_best, show_ex_vat: bool = False) -> tuple[str, dict | None]:
+def format_alert(
+    listing, target, prev_best, show_ex_vat: bool = False, tier: str = "good"
+) -> tuple[str, dict | None]:
     e = html.escape
     p = listing.product
     cond = "Usato" if listing.condition == "used" else "Nuovo"
     store = detect_store(listing.url, listing.source)
     if listing.price is not None:
-        head = f"🔥 <b>{e(p.name)}</b> a <b>{_fmt_eur(listing.price)}</b>"
+        badge = "🚨 <b>AFFARE ASSURDO!</b>\n🔥" if tier == "steal" else "👍 <b>Offerta discreta</b>\n💡"
+        head = f"{badge} <b>{e(p.name)}</b> a <b>{_fmt_eur(listing.price)}</b>"
         if show_ex_vat and listing.condition == "new":
             head += f" (~{_fmt_eur(listing.price / 1.22)} netto IVA)"
         if target:
@@ -56,7 +59,7 @@ def format_alert(listing, target, prev_best, show_ex_vat: bool = False) -> tuple
         head = f"🎟 <b>Codice sconto per {e(p.name)}</b>"
 
     via = f" (via {e(listing.source)})" if store.lower() not in listing.source.lower() else ""
-    lines = [head, f"🏷 {cond} · {e(store)}{via}", f"📝 {e(listing.title[:200])}"]
+    lines = [head, f"🏪 {cond} · {e(store)}{via}", f"📝 {e(listing.title[:200])}"]
     if listing.coupon:
         lines.append(f"🎟 Codice: <code>{e(listing.coupon)}</code>")
     if listing.note:
@@ -84,13 +87,14 @@ class Notifier:
         self.chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
         self.dry_run = dry_run or not (self.token and self.chat_id)
 
-    def send(self, text: str, reply_markup: dict | None = None) -> None:
+    def send(self, text: str, reply_markup: dict | None = None, silent: bool = False) -> None:
         if self.dry_run:
             btns = ""
             if reply_markup and reply_markup.get("inline_keyboard"):
                 lbls = [f"[{b['text']} -> {b['url']}]" for row in reply_markup["inline_keyboard"] for b in row]
                 btns = "\n[Bottoni] " + " | ".join(lbls)
-            print("\n----- [DRY-RUN] messaggio -----\n" + text + btns + "\n-------------------------------")
+            tag = " (SILENZIOSO)" if silent else ""
+            print(f"\n----- [DRY-RUN{tag}] messaggio -----\n" + text + btns + "\n-------------------------------")
             return
         payload = {
             "chat_id": self.chat_id,
@@ -98,6 +102,8 @@ class Notifier:
             "parse_mode": "HTML",
             "disable_web_page_preview": False,
         }
+        if silent:
+            payload["disable_notification"] = True
         if reply_markup:
             payload["reply_markup"] = reply_markup
         r = requests.post(

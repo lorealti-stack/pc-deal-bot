@@ -138,6 +138,8 @@ def main() -> None:
     max_alerts = ncfg.get("max_alerts_per_run", 15)
     dedup_hours = ncfg.get("dedup_hours", 24)
     show_ex_vat = bool(ncfg.get("show_ex_vat", False))
+    steal_ratio = float(ncfg.get("steal_ratio", 0.80))
+    silent_good = bool(ncfg.get("silent_good_deals", True))
 
     for l in sorted(listings, key=lambda x: (x.price is None, x.price or 0)):
         if state.is_seen(l.key):
@@ -153,13 +155,16 @@ def main() -> None:
                 l.product.id, l.condition, l.price, bool(l.coupon), cooldown_hours=dedup_hours
             ):
                 continue
+            is_steal = l.price is not None and target is not None and l.price <= target * steal_ratio
+            tier = "steal" if is_steal else "good"
             msg, markup = format_alert(
                 l,
                 target,
                 prev if prev and prev["price"] != l.price else None,
                 show_ex_vat=show_ex_vat,
+                tier=tier,
             )
-            notifier.send(msg, reply_markup=markup)
+            notifier.send(msg, reply_markup=markup, silent=(silent_good and tier == "good" and l.price is not None))
             sent += 1
             if not is_private:
                 state.record_alert(l.product.id, l.condition, l.price, bool(l.coupon))
