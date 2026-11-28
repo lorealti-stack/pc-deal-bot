@@ -1,0 +1,306 @@
+# =====================================================================
+#  PC Deal Bot – configurazione
+#  Modifica le soglie (max_new / max_used) in base a quanto vuoi spendere.
+#  Soglie iniziali ~10-15% sotto i prezzi medi IT di fine nov 2026 (es. B580 nuova 400-490 EUR,
+#  B760M-P DDR4 ~100 EUR, NV3 1TB 127-135 EUR, RX 6700 XT usata 250-350 EUR).
+#  max_new  = prezzo massimo per NUOVO da negozio (con garanzia)
+#  max_used = prezzo massimo per USATO / privati (Vinted, eBay usato)
+#  I prezzi includono già spedizione quando la fonte la fornisce.
+# =====================================================================
+
+sources:            # metti false per spegnere una fonte
+  telegram_web: true
+  telegram_mtproto: true   # si attiva solo se ci sono i secret TG_API_ID/TG_API_HASH/TG_SESSION
+  vinted: true
+  wallapop: true           # priorità ritiro Milano/Lombardia o spedizione Wallapop
+  ldlc: true               # negozio hardware EU/IT (nuovo con garanzia)
+  mediaworld: true         # ricerca diretta sul catalogo MediaWorld.it
+  ebay: true               # si attiva solo se ci sono i secret EBAY_CLIENT_ID/EBAY_CLIENT_SECRET
+  shops: true              # usa la lista shop_urls in fondo
+
+# Quando compri un pezzo, aggiungi qui la sua categoria per non ricevere più avvisi su quel tipo di componente.
+# Categorie possibili: cpu, mobo, psu, cooler, ssd, case, gpu  (es: [psu, cooler])
+bought_categories: []
+
+notify:
+  max_alerts_per_run: 15
+  dedup_hours: 24          # evita doppioni tra i 17 canali Telegram per lo stesso prodotto/prezzo
+  show_ex_vat: false       # metti true per vedere anche la stima senza IVA (-22%) sul nuovo
+  heartbeat_hour: 9        # ogni giorno alle 9 (ora italiana) riepilogo "bot vivo" + avanzamento build; null per disattivare
+  fail_alert_after: 6      # avvisa se una fonte fallisce N volte di fila
+
+telegram:
+  max_age_hours: 12        # ignora post più vecchi (evita spam al primo avvio)
+  # Canali pubblici con anteprima web (verificati attivi il 28/11/2026).
+  # Aggiungi qui i canali dei tuoi youtuber: deve funzionare https://t.me/s/<nome>
+  channels:
+    # --- Solo Hardware PC / Componenti (canali di YouTuber & portali hardware) ---
+    - vereoffertetech        # ©Hardware&Offerte by SaddyTech (60K) – Amazon, AliExpress, coupon
+    - MTTVIDEO               # MoreThanHardware / MoreThanTech (47K) – Amazon, AliExpress, Subito, coupon
+    - prophecytechofferte    # Prophecy Tech Offerte (35K) – Amazon + Amazon Usato/Seconda Mano
+    - assemblarepconline     # AssemblarePCOnline (15K) – Amazon, AliExpress, coupon
+    - essedihardware_offerte # ESSEDI Hardware Offerte (10K) – Amazon, AliExpress, Seconda Mano, coupon
+    - MVOfferte              # MVHardware Offerte (10K) – Amazon, AliExpress, codici
+    - trackdrop              # TrackDrop – affari GPU, SSD, RAM & Amazon Usato
+    - OffertebyWalterinho    # Walterinho – offerte PC selezionate a mano
+    # --- Tech, Multi-store (MediaWorld/Unieuro), Errori di prezzo & Codici sconto ---
+    - prodigeekOfferte       # Prodigeek Offerte (163K) – molto attivo su case, SSD, mobo, PSU
+    - bombeofferte           # Bombe&Offerte (rete SaddyTech, 42K) – offerte lampo e coupon
+    - bestbuyHD              # TOP Offerte HDblog (42K) – tech selezionato
+    - SalottoTech            # Salotto Tech / Otto Climan (31K) – tech & Amazon
+    - gizdeals               # GizDeals (27K) – tech, AliExpress, codici sconto
+    - andreagaleazzi         # Andrea Galeazzi (22K) – tech, Amazon, AliExpress, codici
+    - prezziimpossibili      # PREZZI IMPOSSIBILI / HDblog (8K) – bombe, errori di prezzo, MediaWorld & Unieuro
+    - codici_sconto          # Space Coupon (99K) – codici sconto generici (filtrati sui tuoi componenti)
+    - trovaoffertehwu        # TrovaOfferte di Hardware Upgrade (4K) – informatica e codici
+  # Esclusi perché inattivi nel 2026 o senza anteprima web:
+  # OfferteBlink46 (fermo a mar 2026), techtracknow (fermo a mag 2026), MVOfferte_Tech (senza anteprima web).
+  # Canali SENZA anteprima web (letti col tuo account, vedi README):
+  mtproto_channels: []
+
+vinted:
+  domain: https://www.vinted.it
+  queries_per_product: 1
+
+wallapop:
+  latitude: 45.4642        # Milano centro (usato per dare priorità alla Lombardia)
+  longitude: 9.1900
+  queries_per_product: 1
+
+ebay:
+  min_feedback_score: 10
+  min_feedback_percent: 97
+
+# Parole che scartano sempre un annuncio (truffe, rotti, scatole vuote, richieste)
+global_exclude:
+  - '\b(rott[oaie]|guast[oaie]|difettos[oaie]|non funzionant[ei]|per ricambi|da riparare)\b'
+  - '\b(averiad[oa]|estropead[oa]|defectuos[oa]|no funciona|sin funcionar|para piezas|pour pi[eè]ces|pour pieces|hs|broken|faulty|for parts|bent pins?|pin piegat[oi])\b'
+  - '\b(solo scatola|scatola vuota|box vuot[oa]|empty box|only box|solo caja|sin tarjeta|sin grafica)\b'
+  - '\b(cerco|compro|scambio|wtb|in cambio|swap|tausch\w*|échang\w*|echang\w*|contre|busco|cambio por|vendo solo)\b'
+  # ricambi/accessori e "solo confezione" (Vinted mostra anche annunci FR/DE/ES)
+  - '\b(ricambio|ricambi|pannello|frontale|ersatzteil|frontblende|front panel|side panel|pièce|pieza|vetro laterale)\b'
+  - '(original|retail) packaging|nur (die )?(verpackung|ovp|karton)|\bleer(e|er)? (karton|verpackung)|boîte seule|caja vac[ií]a'
+
+categories:
+  # NB: niente "pc"/"desktop" negli exclude: i titoli Amazon dicono spesso "processore per desktop", "per PC".
+  # I PC assemblati si riconoscono perché nominano altri componenti (RTX, i5, RAM+SSD...).
+  cpu:
+    min_price: 50
+    exclude: ['\b(notebook|laptop|mini ?pc|workstation|assemblato|preassemblato)\b', '\b(rtx|gtx)\b|\brx ?\d{4}\b|\barc b\d{3}\b', '\bram\b.*\bssd\b|\bssd\b.*\bram\b']
+  mobo:
+    min_price: 35
+    exclude: ['\b(notebook|laptop|assemblato|preassemblato)\b', '\bi[3579][ -]?\d{4,5}\w*\b|\brtx\b', '\bitx\b|b760i']
+  psu:
+    min_price: 20
+    exclude: ['\b(cav[oi]|cable|sleeved|prolunga)\b']
+  cooler:
+    min_price: 8
+    exclude: ['\bi[3579][ -]?\d{4,5}\w*\b|\b(ryzen|rtx)\b']
+  ssd:
+    min_price: 40
+    exclude: ['\b(notebook|laptop|assemblato|preassemblato)\b', '\bi[3579][ -]?\d{4,5}\w*\b|\b(ryzen|rtx)\b', '\b(2|4) ?tb\b', '\b(256|500|512) ?gb\b']
+  case:
+    min_price: 20
+    exclude: ['\b(cpu|i5|i7|ryzen|rtx|rx ?\d{4})\b']
+  gpu:
+    min_price: 100
+    exclude: ['\b(notebook|laptop|mini ?pc|assemblato|preassemblato)\b', '\bi[3579][ -]?\d{4,5}\w*\b|\bryzen [3579]\b', '\bram\b.*\bssd\b|\bssd\b.*\bram\b', '\b(waterblock|backplate|staffa|bracket|supporto|riser|ventol[ae]|cavo)\b']
+
+products:
+  # ---------------- CPU ----------------
+  - id: i5_14400f
+    name: Intel Core i5-14400F
+    category: cpu
+    match_any: ['\b(i5[ -]?)?14400f?\b']
+    max_new: 125
+    max_used: 100
+    queries: ['i5 14400f']
+  - id: i5_13400f
+    name: Intel Core i5-13400F (alternativa)
+    category: cpu
+    match_any: ['\b(i5[ -]?)?13400f?\b']
+    max_new: 110
+    max_used: 90
+    queries: ['i5 13400f']
+  - id: i5_13500_14500
+    name: Intel Core i5-13500 / i5-14500 (alternativa superiore)
+    category: cpu
+    match_any: ['\b(i5[ -]?)?(13500|14500)\b']
+    max_new: 140
+    max_used: 115
+    queries: ['i5 14500']
+  - id: i5_12400f
+    name: Intel Core i5-12400F (alternativa economica)
+    category: cpu
+    match_any: ['\b(i5[ -]?)?12400f?\b']
+    max_new: 95
+    max_used: 75
+    queries: ['i5 12400f']
+    ldlc: false
+    mediaworld: false
+
+  # ---------------- SCHEDA MADRE ----------------
+  - id: b760m_p_ddr4
+    name: MSI PRO B760M-P DDR4
+    category: mobo
+    match_any: ['b760m[ -]?p\b']
+    match_all: ['ddr4|\bd4\b']
+    max_new: 85
+    max_used: 65
+    queries: ['msi b760m-p ddr4']
+  - id: b760m_ddr4_alt
+    name: Scheda B760M DDR4 4 slot (alternativa)
+    category: mobo
+    match_any: ['b760m[ -]?a\b', 'b760m ds3h', 'b760m aorus elite', 'b760m[ -]?plus', 'b760m pro rs']
+    match_all: ['ddr4|\bd4\b']
+    max_new: 95
+    max_used: 70
+    queries: ['b760m ddr4']
+    wallapop: false
+    ldlc: false
+    mediaworld: false
+
+  # ---------------- ALIMENTATORE ----------------
+  - id: psu_a650bn
+    name: MSI MAG A650BN 650W Bronze
+    category: psu
+    match_any: ['a650bn']
+    max_new: 50
+    max_used: 35
+    queries: ['msi a650bn']
+  - id: psu_650_alt
+    name: Alimentatore 650W Bronze/Gold (alternativa)
+    category: psu
+    match_any: ['\bcx650f?\b', 'mwe 650', '\brm650e?\b', 'system power 10.*650', 'a650gl']
+    max_new: 55
+    max_used: 38
+    queries: ['alimentatore 650w bronze']
+    vinted: false
+    wallapop: false
+    ldlc: false
+    mediaworld: false
+
+  # ---------------- DISSIPATORE ----------------
+  - id: cooler_assassin_x120
+    name: Thermalright Assassin X 120 Refined SE
+    category: cooler
+    match_any: ['assassin x ?120']
+    max_new: 17
+    max_used: 12
+    queries: ['thermalright assassin x 120']
+  - id: cooler_alt
+    name: Dissipatore Thermalright/DeepCool (alternativa)
+    category: cooler
+    match_any: ['peerless assassin 120', 'phantom spirit 120', 'deepcool ak400']
+    max_new: 30
+    max_used: 22
+    queries: ['thermalright peerless assassin 120']
+    ldlc: false
+    mediaworld: false
+
+  # ---------------- SSD NVMe 1 TB ----------------
+  - id: ssd_nv3_1tb
+    name: Kingston NV3 1TB
+    category: ssd
+    match_any: ['\bnv3\b']
+    match_all: ['\b1 ?tb\b|1000 ?gb']
+    max_new: 110
+    max_used: 85
+    queries: ['kingston nv3 1tb']
+  - id: ssd_p3plus_1tb
+    name: Crucial P3 Plus 1TB
+    category: ssd
+    match_any: ['p3 ?plus']
+    match_all: ['\b1 ?tb\b|1000 ?gb']
+    max_new: 110
+    max_used: 85
+    queries: ['crucial p3 plus 1tb']
+  - id: ssd_1tb_alt
+    name: SSD NVMe 1TB (alternativa)
+    category: ssd
+    match_any: ['\bp310\b', '\bsn5000\b', '\bsn770\b', '\bsn580\b', '\bsn7100\b', '\bsn850x\b', '990 evo', '990 pro', '980 pro', '\bt500\b', 'fury renegade', '\bmp44l\b', 'exceria plus', 'p5 plus', '\bnm790\b', '\bkc3000\b']
+    match_all: ['\b1 ?tb\b|1000 ?gb']
+    max_new: 110
+    max_used: 85
+    queries: ['ssd nvme 1tb']
+    vinted: false
+    wallapop: false
+    ldlc: false
+    mediaworld: false
+
+  # ---------------- CASE ----------------
+  - id: case_cc560
+    name: DeepCool CC560 / CC560 V2
+    category: case
+    match_any: ['cc560']
+    max_new: 50
+    max_used: 35
+    queries: ['deepcool cc560']
+  - id: case_s25w
+    name: Sharkoon S25-W
+    category: case
+    match_any: ['\bs25[ -]?w\b']
+    max_new: 55
+    max_used: 40
+    queries: ['sharkoon s25-w']
+  - id: case_h5flow
+    name: NZXT H5 Flow
+    category: case
+    match_any: ['h5 flow']
+    max_new: 75
+    max_used: 55
+    queries: ['nzxt h5 flow']
+  - id: case_atx_alt
+    name: Case ATX airflow (alternativa)
+    category: case
+    match_any: ['4000d airflow', 'air 903', 'xt pro\b', 'mag forge (100r|112r|120a|320r)', 'pop air']
+    max_new: 55
+    max_used: 35
+    queries: ['corsair 4000d airflow']
+    vinted: false
+    wallapop: true
+
+  # ---------------- SCHEDA VIDEO ----------------
+  - id: gpu_b580
+    name: Intel Arc B580 12GB
+    category: gpu
+    match_any: ['\bb580\b']
+    max_new: 380
+    max_used: 310
+    queries: ['arc b580']
+  - id: gpu_6700xt
+    name: Sapphire/AMD RX 6700 XT 12GB
+    category: gpu
+    match_any: ['6700 ?xt']
+    max_new: 330
+    max_used: 250
+    queries: ['rx 6700 xt']
+    ldlc: false
+    mediaworld: false
+  - id: gpu_alt_amd
+    name: GPU AMD alternativa (6750 XT / 6800 / 7600 XT / 9060 XT 16GB)
+    category: gpu
+    match_any: ['6750 ?xt', 'rx ?6800\b', '7600 ?xt', '9060 ?xt.*16 ?gb|16 ?gb.*9060 ?xt']
+    max_new: 380
+    max_used: 280
+    queries: ['rx 6750 xt', 'rx 7600 xt']
+  - id: gpu_alt_other
+    name: GPU alternativa (Arc B570 / RTX 3060 12GB / RTX 5060)
+    category: gpu
+    match_any: ['\bb570\b', '\b3060\b(?!\s?ti).*12 ?gb|12 ?gb.*\b3060\b(?!\s?ti)', '\b5060\b(?!\s?ti)']
+    max_new: 300
+    max_used: 230
+    queries: ['arc b570', 'rtx 3060 12gb']
+    ldlc: false
+    mediaworld: false
+
+# Pagine prodotto precise dei negozi (MediaWorld, Unieuro, ecc.).
+# Incolla l'URL della scheda prodotto e l'id del prodotto qui sopra.
+# Se il negozio blocca i bot (es. Euronics, Trovaprezzi) la fonte viene saltata.
+shop_urls: []
+#  - product: gpu_b580
+#    shop: MediaWorld
+#    url: https://www.mediaworld.it/it/product/_....html
+#  - product: i5_14400f
+#    shop: Unieuro
+#    url: https://www.unieuro.it/online/....

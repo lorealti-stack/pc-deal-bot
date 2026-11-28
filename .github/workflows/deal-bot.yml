@@ -1,0 +1,59 @@
+name: PC Deal Bot
+
+on:
+  schedule:
+    # Ogni ora al minuto 12 (~1080 min/mese, dentro i 2000 min/mese gratis dei repo privati).
+    # Se rendi il repo pubblico (minuti illimitati) puoi mettere "7,37 * * * *" (ogni 30 min).
+    - cron: "12 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = ricerca normale, test = solo messaggio di prova su Telegram"
+        type: choice
+        options: [run, test]
+        default: run
+
+permissions:
+  contents: write   # serve per salvare state/state.json nel repo
+
+concurrency:
+  group: pc-deal-bot
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "test" ]; then
+            python -m dealbot --test-notify
+          else
+            python -m dealbot
+          fi
+
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/
+          git diff --cached --quiet || (git commit -m "state: update [skip ci]" && git push)
