@@ -106,7 +106,7 @@
  },
  "meta": {
   "heartbeat": "2026-11-29",
-  "last_run": "2026-11-29T11:27:29+01:00"
+  "last_run": "2026-11-29T12:25:28+01:00"
  },
  "recent_alerts": {
   "case_atx_alt|new": {
@@ -254,14 +254,14 @@
   "fe6453fa66893962": 1795873412
  },
  "tg_last": {
-  "MTTVIDEO": 70693,
-  "MVOfferte": 22459,
+  "MTTVIDEO": 70694,
+  "MVOfferte": 22460,
   "OffertebyWalterinho": 87,
-  "SalottoTech": 322514,
-  "assemblarepconline": 23905,
-  "bestbuyHD": 72917,
+  "SalottoTech": 322523,
+  "assemblarepconline": 23906,
+  "bestbuyHD": 72918,
   "bombeofferte": 4501,
-  "codici_sconto": 47855,
+  "codici_sconto": 47859,
   "essedihardware_offerte": 68970,
   "gizdeals": 207046,
   "prodigeekOfferte": 28222,
