@@ -1,5 +1,11 @@
 {
  "best": {
+  "b760m_ddr4_alt": {
+   "date": "2026-11-29",
+   "price": 74.2,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/11024096629-motherboard-gigabyte-b760m-ds3h-ddr4-lga-1700-micro-atx-c-caixa"
+  },
   "b760m_p_ddr4": {
    "date": "2026-11-29",
    "price": 58.45,
@@ -106,7 +112,7 @@
  },
  "meta": {
   "heartbeat": "2026-11-29",
-  "last_run": "2026-11-29T20:54:30+01:00"
+  "last_run": "2026-11-29T21:49:36+01:00"
  },
  "recent_alerts": {
   "case_atx_alt|new": {
@@ -138,6 +144,7 @@
   "16f9ec0cf80cfbe6": 1795873411,
   "1be27ccb94a3d9f4": 1795873412,
   "1d09588416adca37": 1795873414,
+  "1e8771e9c2dfdce9": 1795985503,
   "1fd784b97e2f19a3": 1795873411,
   "20aa71e94cd771f2": 1795873411,
   "21fdffd73c702cdd": 1795978448,
@@ -258,17 +265,17 @@
  },
  "tg_last": {
   "MTTVIDEO": 70698,
-  "MVOfferte": 22461,
+  "MVOfferte": 22462,
   "OffertebyWalterinho": 88,
-  "SalottoTech": 322655,
+  "SalottoTech": 322672,
   "assemblarepconline": 23914,
-  "bestbuyHD": 72929,
+  "bestbuyHD": 72930,
   "bombeofferte": 4502,
-  "codici_sconto": 47892,
+  "codici_sconto": 47895,
   "essedihardware_offerte": 68972,
   "gizdeals": 207047,
-  "prodigeekOfferte": 28228,
-  "prophecytechofferte": 52514,
+  "prodigeekOfferte": 28229,
+  "prophecytechofferte": 52516,
   "trackdrop": 5104,
   "vereoffertetech": 58684
  }
