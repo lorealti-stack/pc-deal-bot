@@ -112,7 +112,7 @@
  },
  "meta": {
   "heartbeat": "2026-11-29",
-  "last_run": "2026-11-29T22:48:08+01:00"
+  "last_run": "2026-11-29T23:47:20+01:00"
  },
  "recent_alerts": {
   "case_atx_alt|new": {
@@ -167,6 +167,7 @@
   "36a9fc69ff73b974": 1795873411,
   "37a58071e556fce9": 1795873414,
   "3a9fe0cd2ee5cd4f": 1795873411,
+  "3dde88f32a6316ae": 1795992577,
   "3eac3f6b4b4aada4": 1795873411,
   "3fcb3f65eba10ddb": 1795873411,
   "40195897e036aa2e": 1795873414,
@@ -231,6 +232,7 @@
   "b6d88769500646a1": 1795873412,
   "b8ccda9e60b50a4e": 1795873415,
   "b8e3d10088ed304d": 1795873415,
+  "bb43e09d86588e81": 1795992577,
   "bf20f79492762923": 1795873909,
   "c40dce23f2f3f03e": 1795944485,
   "c567f17ce40a98c8": 1795873412,
@@ -269,7 +271,7 @@
   "MTTVIDEO": 70698,
   "MVOfferte": 22462,
   "OffertebyWalterinho": 88,
-  "SalottoTech": 322692,
+  "SalottoTech": 322693,
   "assemblarepconline": 23915,
   "bestbuyHD": 72930,
   "bombeofferte": 4502,
@@ -277,8 +279,8 @@
   "essedihardware_offerte": 68972,
   "gizdeals": 207047,
   "prodigeekOfferte": 28229,
-  "prophecytechofferte": 52516,
-  "trackdrop": 5105,
+  "prophecytechofferte": 52519,
+  "trackdrop": 5109,
   "vereoffertetech": 58684
  }
 }
