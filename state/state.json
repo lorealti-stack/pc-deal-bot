@@ -61,10 +61,10 @@
    "url": "https://www.amazon.it/dp/B0972D2R41/?smid=A1HO9729ND375Y&m=A1HO9729ND375Y&aod=1&tag=trackdrop-21"
   },
   "i5_12400f": {
-   "date": "2026-11-28",
-   "price": 70.0,
-   "source": "Wallapop",
-   "url": "https://it.wallapop.com/item/procesador-intel-core-i5-12400f-lga1700-1184662815"
+   "date": "2026-11-29",
+   "price": 63.7,
+   "source": "Vinted",
+   "url": "https://www.vinted.it/items/11012423143-intel-core-i5-12400f"
   },
   "i5_13500_14500": {
    "date": "2026-11-28",
@@ -106,7 +106,7 @@
  },
  "meta": {
   "heartbeat": "2026-11-29",
-  "last_run": "2026-11-29T09:29:53+01:00"
+  "last_run": "2026-11-29T10:26:01+01:00"
  },
  "recent_alerts": {
   "case_atx_alt|new": {
@@ -221,6 +221,7 @@
   "b8ccda9e60b50a4e": 1795873415,
   "b8e3d10088ed304d": 1795873415,
   "bf20f79492762923": 1795873909,
+  "c40dce23f2f3f03e": 1795944485,
   "c567f17ce40a98c8": 1795873412,
   "c960a26d738d5531": 1795873909,
   "cbf612bc86afcf1f": 1795873411,
@@ -253,19 +254,19 @@
   "fe6453fa66893962": 1795873412
  },
  "tg_last": {
-  "MTTVIDEO": 70692,
+  "MTTVIDEO": 70693,
   "MVOfferte": 22458,
   "OffertebyWalterinho": 87,
-  "SalottoTech": 322495,
+  "SalottoTech": 322504,
   "assemblarepconline": 23903,
-  "bestbuyHD": 72914,
+  "bestbuyHD": 72915,
   "bombeofferte": 4501,
-  "codici_sconto": 47847,
-  "essedihardware_offerte": 68965,
+  "codici_sconto": 47851,
+  "essedihardware_offerte": 68968,
   "gizdeals": 207046,
-  "prodigeekOfferte": 28219,
-  "prophecytechofferte": 52497,
-  "trackdrop": 5088,
-  "vereoffertetech": 58676
+  "prodigeekOfferte": 28220,
+  "prophecytechofferte": 52500,
+  "trackdrop": 5090,
+  "vereoffertetech": 58677
  }
 }
