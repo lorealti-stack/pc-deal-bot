@@ -31,6 +31,7 @@ notify:
   fail_alert_after: 6      # avvisa se una fonte fallisce N volte di fila
   market_discount_ratio: 0.78  # se >=5 annunci osservati, soglia automatica <= 78% della mediana di mercato (si abbassa da sola se calano i prezzi)
   market_min_samples: 5
+  negotiate_margin: 0.15  # su Vinted/Wallapop segnala (silenziosi) anche annunci fino a +15% sopra soglia per trattare
 
 telegram:
   max_age_hours: 12        # ignora post più vecchi (evita spam al primo avvio)
@@ -129,7 +130,7 @@ products:
     category: cpu
     match_any: ['\b(i5[ -]?)?14400f?\b']
     max_new: 118
-    max_used: 90
+    max_used: 105
     queries: ['i5 14400f']
   - id: i5_13400f
     name: Intel Core i5-13400F (alternativa)
@@ -354,7 +355,7 @@ products:
     category: gpu
     match_any: ['6700 ?xt']
     max_new: 260
-    max_used: 205
+    max_used: 225
     queries: ['rx 6700 xt']
     ldlc: false
     mediaworld: false
@@ -370,7 +371,7 @@ products:
     category: gpu
     match_any: ['\bb570\b', '\b3060\b(?!\s?ti).*12 ?gb|12 ?gb.*\b3060\b(?!\s?ti)', '\b3070\b(?!\s?ti)', '\b5060\b(?!\s?ti)']
     max_new: 255
-    max_used: 200
+    max_used: 220
     queries: ['rtx 3070', 'arc b570']
     ldlc: false
     mediaworld: false
@@ -379,7 +380,7 @@ products:
     category: gpu
     match_any: ['\brx ?6600( ?xt)?\b(?!\s?m)', 'radeon.*6600( ?xt)?\b(?!\s?m)', '6650 ?xt', '\brx ?7600\b(?! ?xt)']
     max_new: 185
-    max_used: 130
+    max_used: 155
     queries: ['rx 6600']
     ldlc: false
     mediaworld: false
@@ -388,7 +389,7 @@ products:
     category: gpu
     match_any: ['\b3060 ?ti\b', '\b4060\b(?!\s?ti)', '\brx ?6700\b(?! ?xt)']
     max_new: 230
-    max_used: 175
+    max_used: 205
     queries: ['rtx 3060 ti']
     ldlc: false
     mediaworld: false
@@ -397,7 +398,7 @@ products:
     category: gpu
     match_any: ['\b2060 ?super\b', '\b2070( ?super)?\b']
     max_new: 145
-    max_used: 115
+    max_used: 130
     queries: ['rtx 2070']
     ldlc: false
     mediaworld: false

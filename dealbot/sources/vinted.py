@@ -42,6 +42,7 @@ def run(products, state, cfg) -> list:
     ncfg = cfg.get("notify", {})
     disc = float(ncfg.get("market_discount_ratio", 0.78))
     min_s = int(ncfg.get("market_min_samples", 5))
+    neg = float(ncfg.get("negotiate_margin", 0.15))
     base = vcfg.get("domain", "https://www.vinted.it")
     s = session()
     get(s, base + "/")  # cookie di sessione come un normale browser
@@ -52,6 +53,7 @@ def run(products, state, cfg) -> list:
         target = p.target("used")
         med, _ = state.market_median(p.id, "used", min_s)
         eff_target = min(target, round(med * disc, 2)) if (target is not None and med is not None) else target
+        fetch_cap = round(eff_target * (1 + neg), 2) if eff_target is not None else None
         for q in p.queries[: vcfg.get("queries_per_product", 1)]:
             url = (f"{base}/catalog?search_text={quote_plus(q)}&order=newest_first"
                    f"&price_to={int(p.search_ceiling * 1.40)}&currency=EUR")
@@ -87,8 +89,8 @@ def run(products, state, cfg) -> list:
                 )
                 if (
                     listing.price is not None
-                    and eff_target is not None
-                    and p.min_price <= listing.price <= eff_target
+                    and fetch_cap is not None
+                    and p.min_price <= listing.price <= fetch_cap
                     and not state.is_seen(listing.key)
                 ):
                     polite_pause(0.4, 0.8)

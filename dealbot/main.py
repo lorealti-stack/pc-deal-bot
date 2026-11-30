@@ -52,7 +52,13 @@ def build_sources(cfg: dict, only: set[str] | None):
     return out
 
 
-def evaluate(listing, state: State | None = None, discount_ratio: float = 0.78, min_samples: int = 5):
+def evaluate(
+    listing,
+    state: State | None = None,
+    discount_ratio: float = 0.78,
+    min_samples: int = 5,
+    negotiate_margin: float = 0.0,
+):
     p = listing.product
     if listing.price is None:
         return listing.coupon is not None, None, None, 0
@@ -63,7 +69,13 @@ def evaluate(listing, state: State | None = None, discount_ratio: float = 0.78, 
         eff_target = min(static_target, round(med * discount_ratio, 2))
     if eff_target is None or listing.price < p.min_price:
         return False, eff_target, med, n_s
-    return listing.price <= eff_target, eff_target, med, n_s
+    is_private = listing.source in ("Vinted", "Wallapop") or (listing.source == "eBay" and listing.condition == "used")
+    max_alert_price = (
+        round(eff_target * (1 + negotiate_margin), 2)
+        if (is_private and negotiate_margin > 0)
+        else eff_target
+    )
+    return listing.price <= max_alert_price, eff_target, med, n_s
 
 
 def build_heartbeat(now: datetime, health: dict, products, state: State, cfg: dict) -> str:
@@ -151,6 +163,7 @@ def main() -> None:
     silent_good = bool(ncfg.get("silent_good_deals", True))
     market_disc = float(ncfg.get("market_discount_ratio", 0.78))
     market_min_s = int(ncfg.get("market_min_samples", 5))
+    neg_margin = float(ncfg.get("negotiate_margin", 0.15))
 
     for l in listings:
         if l.price is not None and l.price >= l.product.min_price:
@@ -160,7 +173,7 @@ def main() -> None:
         if state.is_seen(l.key):
             continue
         state.mark_seen(l.key)
-        ok, target, med, n_s = evaluate(l, state, market_disc, market_min_s)
+        ok, target, med, n_s = evaluate(l, state, market_disc, market_min_s, neg_margin)
         prev = None
         if l.price is not None and l.price >= l.product.min_price:
             prev = state.record_price(l.product.id, l.price, l.source, l.url, today)
@@ -170,8 +183,15 @@ def main() -> None:
                 l.product.id, l.condition, l.price, bool(l.coupon), cooldown_hours=dedup_hours
             ):
                 continue
-            is_steal = l.price is not None and target is not None and l.price <= target * steal_ratio
-            tier = "steal" if is_steal else "good"
+            if l.price is not None and target is not None:
+                if l.price <= target * steal_ratio:
+                    tier = "steal"
+                elif l.price <= target:
+                    tier = "good"
+                else:
+                    tier = "negotiate"
+            else:
+                tier = "good"
             msg, markup = format_alert(
                 l,
                 target,
@@ -181,7 +201,7 @@ def main() -> None:
                 market_med=med,
                 market_n=n_s,
             )
-            notifier.send(msg, reply_markup=markup, silent=(silent_good and tier == "good" and l.price is not None))
+            notifier.send(msg, reply_markup=markup, silent=(silent_good and tier in ("good", "negotiate") and l.price is not None))
             sent += 1
             if not is_private:
                 state.record_alert(l.product.id, l.condition, l.price, bool(l.coupon))

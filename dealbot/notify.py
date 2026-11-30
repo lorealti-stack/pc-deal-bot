@@ -53,14 +53,32 @@ def format_alert(
     p = listing.product
     cond = "Usato" if listing.condition == "used" else "Nuovo"
     store = detect_store(listing.url, listing.source)
+    is_private = listing.source in ("Vinted", "Wallapop") or (listing.source == "eBay" and listing.condition == "used")
     if listing.price is not None:
-        badge = "🚨 <b>AFFARE ASSURDO!</b>\n🔥" if tier == "steal" else "👍 <b>Offerta discreta</b>\n💡"
+        if tier == "steal":
+            badge = "🚨 <b>AFFARE ASSURDO!</b>\n🔥"
+        elif tier == "negotiate":
+            badge = "🤝 <b>TRATTABILE (fai offerta)</b>\n💬"
+        else:
+            badge = "👍 <b>Offerta discreta</b>\n💡"
         head = f"{badge} <b>{e(p.name)}</b> a <b>{_fmt_eur(listing.price)}</b>"
         if show_ex_vat and listing.condition == "new":
             head += f" (~{_fmt_eur(listing.price / 1.22)} netto IVA)"
-        if target:
+        if tier == "negotiate" and target:
+            offer = max(p.min_price, round((target * 0.88) / 5) * 5)
+            if offer >= min(target, listing.price):
+                offer = max(p.min_price, round(min(target, listing.price) - 5, 2))
+            head += f"\n🤝 Offri ~{_fmt_eur(offer)} · 🛑 <b>Non superare {_fmt_eur(target)}</b> (sopra non prendere!)"
+        elif target:
             saving = target - listing.price
             head += f"\n🎯 soglia ≤ {_fmt_eur(target)} (−{_fmt_eur(saving)})"
+            if is_private:
+                if tier == "good":
+                    offer = max(p.min_price, round((min(listing.price * 0.90, target * 0.88)) / 5) * 5)
+                    if offer < listing.price:
+                        head += f"\n🤝 Prova a offrire ~{_fmt_eur(offer)} · 🛑 Max consigliato: {_fmt_eur(target)}"
+                elif tier == "steal":
+                    head += f"\n⚡ Prezzo top (🛑 max consigliato: {_fmt_eur(target)})"
     else:
         head = f"🎟 <b>Codice sconto per {e(p.name)}</b>"
 
@@ -80,7 +98,7 @@ def format_alert(
     has_post = bool(listing.post_url and listing.post_url != listing.url)
     if has_post:
         lines.append(f'📢 <a href="{e(listing.post_url, quote=True)}">Post originale</a>')
-    lines.append("⚠️ Verifica venditore/condizioni prima di pagare.")
+    lines.append("⚠️ Leggi SEMPRE tutta la descrizione (difetti, pin, ventole, accessori) e verifica venditore/feedback prima di pagare.")
 
     buttons = []
     if (listing.url or "").startswith("http"):
