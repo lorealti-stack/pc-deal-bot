@@ -144,6 +144,24 @@ products:
     queries: ['i5 12400f']
     ldlc: false
     mediaworld: false
+  - id: i5_12600k
+    name: Intel Core i5-12600K / 12600KF (alternativa LGA 1700)
+    category: cpu
+    match_any: ['\b(i5[ -]?)?12600kf?\b']
+    max_new: 135
+    max_used: 105
+    queries: ['i5 12600k']
+    ldlc: false
+    mediaworld: false
+  - id: ryzen_am4_alt
+    name: AMD Ryzen 5 5600/5600X / Ryzen 7 5700X [AM4 - solo con mobo B550]
+    category: cpu
+    match_any: ['\bryzen [57] ?(5600x?|5700x)\b']
+    max_new: 110
+    max_used: 78
+    queries: ['ryzen 5 5600']
+    ldlc: false
+    mediaworld: false
 
   # ---------------- SCHEDA MADRE ----------------
   - id: b760m_p_ddr4
@@ -155,13 +173,32 @@ products:
     max_used: 65
     queries: ['msi b760m-p ddr4']
   - id: b760m_ddr4_alt
-    name: Scheda B760M DDR4 4 slot (alternativa)
+    name: Scheda B760/B760M DDR4 4 slot (alternativa)
     category: mobo
-    match_any: ['b760m[ -]?a\b', 'b760m ds3h', 'b760m aorus elite', 'b760m[ -]?plus', 'b760m pro rs']
+    match_any: ['b760m[ -]?a\b', 'b760m ds3h', 'b760m aorus elite', 'b760m[ -]?plus', 'b760m pro rs', 'b760m gaming x', 'b760 gaming plus', 'b760[ -]?p\b', 'b760 ds3h', 'b760[ -]?plus']
     match_all: ['ddr4|\bd4\b']
     max_new: 98
     max_used: 75
     queries: ['b760m ddr4']
+    ldlc: false
+    mediaworld: false
+  - id: mobo_b660_ddr4
+    name: Scheda B660/B660M DDR4 4 slot (alternativa economica LGA 1700)
+    category: mobo
+    match_any: ['b660m ds3h', 'b660m gaming x', 'b660m[ -]?a\b', 'b660m[ -]?p\b', 'b660m pro rs', 'b660m[ -]?plus', 'b660[ -]?a pro', 'b660[ -]?plus', 'b660 gaming x']
+    match_all: ['ddr4|\bd4\b']
+    max_new: 78
+    max_used: 55
+    queries: ['b660m ddr4']
+    ldlc: false
+    mediaworld: false
+  - id: mobo_b550_4slot
+    name: Scheda B550/B550M DDR4 4 slot [AM4 - solo con CPU Ryzen]
+    category: mobo
+    match_any: ['b550m[ -]?pro[ -]?vdh', 'b550[ -]?a pro', 'b550 gaming plus', 'b550m ds3h', 'b550m aorus elite', 'b550 gaming x', 'b550m[ -]?a\b', 'b550[ -]?plus', 'b550m pro4']
+    max_new: 80
+    max_used: 55
+    queries: ['b550m pro-vdh']
     ldlc: false
     mediaworld: false
 
@@ -184,6 +221,15 @@ products:
     wallapop: false
     ldlc: false
     mediaworld: false
+  - id: psu_budget_550_650
+    name: Alimentatore 550W-650W affidabile (alternativa economica)
+    category: psu
+    match_any: ['a550bn', '\bcx550f?\b', 'mwe 550', 'system power 10.*550', 'pk[56]50d', 'pl[56]50d', 'rebel p(15|20).*650', '\bcv650\b', 'b12 bc[- ]?(550|650)', 'smart bm3.*650']
+    max_new: 48
+    max_used: 32
+    queries: ['msi a550bn']
+    ldlc: false
+    mediaworld: false
 
   # ---------------- DISSIPATORE ----------------
   - id: cooler_assassin_x120
@@ -200,6 +246,15 @@ products:
     max_new: 32
     max_used: 22
     queries: ['thermalright peerless assassin 120']
+    ldlc: false
+    mediaworld: false
+  - id: cooler_budget_alt
+    name: Dissipatore 120mm economico (Assassin Spirit / Burst / Arctic 36 / AG400 / SE-214-XT)
+    category: cooler
+    match_any: ['assassin spirit 120', 'burst assassin 120', 'assassin king 120', 'se-?214-?xt', 'freezer 36', 'deepcool ag400']
+    max_new: 22
+    max_used: 14
+    queries: ['thermalright assassin spirit 120']
     ldlc: false
     mediaworld: false
 
@@ -232,6 +287,16 @@ products:
     wallapop: false
     ldlc: false
     mediaworld: false
+  - id: ssd_budget_1tb
+    name: SSD NVMe 1TB economico (P3 / NV2 / Exceria / SN570 / NM620 / Fanxiang / Netac)
+    category: ssd
+    match_any: ['crucial p3\b(?! ?plus)', 'kingston nv2\b', 'exceria g[23]', '\bsn570\b', '\bnm620\b', '\bnm710\b', 'fanxiang s(880|500)', 'netac nv(7000|3000)', 'p400 lite', '\bud90\b', 'cras c910']
+    match_all: ['\b1 ?tb\b|1000 ?gb']
+    max_new: 95
+    max_used: 65
+    queries: ['ssd nvme 1tb']
+    ldlc: false
+    mediaworld: false
 
   # ---------------- CASE ----------------
   - id: case_cc560
@@ -249,13 +314,22 @@ products:
     max_used: 50
     queries: ['nzxt h5 flow']
   - id: case_atx_alt
-    name: Case ATX/mATX mesh airflow (alternativa)
+    name: Case ATX mesh airflow (alternativa)
     category: case
-    match_any: ['4000d airflow', 'air 903', 'xt pro\b', 'mag forge m?(100[ra]|112r|120a|320r)', 'montech air 100', 'pop air']
+    match_any: ['4000d airflow', 'air 903', 'xt pro\b', 'mag forge (100[rm]|112r|120a|320r)', 'pop air', 'montech x3 mesh', 'matrexx 55 mesh', 'nova mesh(?! m\b)', 'ventum 200 air', 'antec ax(20|61)', 'zalman i3 neo']
     max_new: 55
-    max_used: 38
+    max_used: 36
     queries: ['corsair 4000d airflow']
     wallapop: true
+  - id: case_matx_budget
+    name: Case Micro-ATX mesh economico [solo mobo Micro-ATX]
+    category: case
+    match_any: ['mag forge m100[ra]', 'montech air 100', 'deepcool (ch370|cc360)', 'q300l', 'nova mesh m\b', 'tecware forge m\b']
+    max_new: 45
+    max_used: 28
+    queries: ['msi mag forge m100']
+    ldlc: false
+    mediaworld: false
 
   # ---------------- SCHEDA VIDEO ----------------
   - id: gpu_b580
@@ -291,12 +365,30 @@ products:
     ldlc: false
     mediaworld: false
   - id: gpu_rx6600
-    name: AMD RX 6600 / 6650 XT 8GB (ultra-economica)
+    name: AMD RX 6600 / 6600 XT / 6650 XT / RX 7600 8GB (economica)
     category: gpu
-    match_any: ['\brx ?6600\b(?!\s?m)', 'radeon.*6600\b(?!\s?m)', '6650 ?xt']
-    max_new: 195
-    max_used: 150
+    match_any: ['\brx ?6600( ?xt)?\b(?!\s?m)', 'radeon.*6600( ?xt)?\b(?!\s?m)', '6650 ?xt', '\brx ?7600\b(?! ?xt)']
+    max_new: 210
+    max_used: 165
     queries: ['rx 6600']
+    ldlc: false
+    mediaworld: false
+  - id: gpu_nvidia_mid_used
+    name: NVIDIA RTX 3060 Ti / RTX 4060 / RX 6700 10GB (alternativa economica)
+    category: gpu
+    match_any: ['\b3060 ?ti\b', '\b4060\b(?!\s?ti)', '\brx ?6700\b(?! ?xt)']
+    max_new: 250
+    max_used: 205
+    queries: ['rtx 3060 ti']
+    ldlc: false
+    mediaworld: false
+  - id: gpu_nvidia_budget_used
+    name: NVIDIA RTX 2060 Super / RTX 2070 / 2070 Super (ultra-economica usata)
+    category: gpu
+    match_any: ['\b2060 ?super\b', '\b2070( ?super)?\b']
+    max_new: 160
+    max_used: 140
+    queries: ['rtx 2070']
     ldlc: false
     mediaworld: false
 
