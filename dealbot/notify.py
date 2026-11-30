@@ -41,7 +41,13 @@ def detect_store(url: str, source: str) -> str:
 
 
 def format_alert(
-    listing, target, prev_best, show_ex_vat: bool = False, tier: str = "good"
+    listing,
+    target,
+    prev_best,
+    show_ex_vat: bool = False,
+    tier: str = "good",
+    market_med: float | None = None,
+    market_n: int = 0,
 ) -> tuple[str, dict | None]:
     e = html.escape
     p = listing.product
@@ -64,6 +70,10 @@ def format_alert(
         lines.append(f"🎟 Codice: <code>{e(listing.coupon)}</code>")
     if listing.note:
         lines.append(f"ℹ️ {e(listing.note)}")
+    if market_med is not None and listing.price is not None and market_med > listing.price:
+        pct = round((1 - listing.price / market_med) * 100)
+        margin = market_med - listing.price
+        lines.append(f"📊 Mercato osservato: ~{_fmt_eur(market_med)} ({market_n} annunci · −{pct}% / margine ~{_fmt_eur(margin)})")
     if prev_best:
         lines.append(f"📉 Minimo visto prima: {_fmt_eur(prev_best['price'])} ({e(prev_best['source'])}, {prev_best['date']})")
     lines.append(f'🔗 <a href="{e(listing.url, quote=True)}">Apri offerta ({e(store)})</a>')

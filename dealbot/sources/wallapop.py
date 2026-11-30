@@ -15,6 +15,11 @@ LOMBARDIA_RE = re.compile(
 )
 
 
+def _snippet(text: str, limit: int = 160) -> str:
+    clean = re.sub(r"\s+", " ", text or "").strip()
+    return (clean[:limit - 1].rstrip() + "…") if len(clean) > limit else clean
+
+
 def run(products, state, cfg) -> list:
     wcfg = cfg.get("wallapop", {})
     lat = wcfg.get("latitude", 45.4642)
@@ -34,7 +39,7 @@ def run(products, state, cfg) -> list:
                     "keywords": q,
                     "latitude": str(lat),
                     "longitude": str(lon),
-                    "max_sale_price": str(int(p.search_ceiling)),
+                    "max_sale_price": str(int(p.search_ceiling * 1.40)),
                 },
                 headers={"X-DeviceOS": "0"},
             )
@@ -64,6 +69,9 @@ def run(products, state, cfg) -> list:
                     ship_note = "ritiro zona Milano o spedizione Wallapop"
                 else:
                     ship_note = "spedizione Wallapop (esclusa)"
+                note = f"📍 {city} ({cc}) · {ship_note}"
+                if desc.strip():
+                    note += f' · 💬 "{_snippet(desc)}"'
                 out.append(Listing(
                     source="Wallapop",
                     item_id=str(it["id"]),
@@ -72,7 +80,7 @@ def run(products, state, cfg) -> list:
                     product=p,
                     price=float(amount),
                     condition="used",
-                    note=f"📍 {city} ({cc}) · {ship_note}",
+                    note=note,
                 ))
             polite_pause(0.6, 1.3)
     return out

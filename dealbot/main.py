@@ -52,18 +52,23 @@ def build_sources(cfg: dict, only: set[str] | None):
     return out
 
 
-def evaluate(listing):
+def evaluate(listing, state: State | None = None, discount_ratio: float = 0.78, min_samples: int = 5):
     p = listing.product
     if listing.price is None:
-        return listing.coupon is not None, None
-    target = p.target(listing.condition)
-    if target is None or listing.price < p.min_price:
-        return False, target
-    return listing.price <= target, target
+        return listing.coupon is not None, None, None, 0
+    static_target = p.target(listing.condition)
+    med, n_s = state.market_median(p.id, listing.condition, min_samples) if state else (None, 0)
+    eff_target = static_target
+    if static_target is not None and med is not None:
+        eff_target = min(static_target, round(med * discount_ratio, 2))
+    if eff_target is None or listing.price < p.min_price:
+        return False, eff_target, med, n_s
+    return listing.price <= eff_target, eff_target, med, n_s
 
 
 def build_heartbeat(now: datetime, health: dict, products, state: State, cfg: dict) -> str:
     bought = cfg.get("bought_categories") or []
+    min_s = int(cfg.get("notify", {}).get("market_min_samples", 5))
     lines = [f"🤖 PC Deal Bot attivo · {now:%d/%m %H:%M}"]
     if health:
         lines += [f"• {k}: {v}" for k, v in health.items()]
@@ -86,7 +91,11 @@ def build_heartbeat(now: datetime, health: dict, products, state: State, cfg: di
             best_rec, best_p = min(bests, key=lambda x: x[0]["price"])
             est_total += best_rec["price"]
             priced_cats += 1
-            lines.append(f"• {label}: min {best_rec['price']:.0f} € ({best_p.name} · {best_rec['source']})")
+            med, _ = state.market_median(best_p.id, "used", min_s)
+            if med is None:
+                med, _ = state.market_median(best_p.id, "new", min_s)
+            med_txt = f" · med. ~{med:.0f} €" if med is not None else ""
+            lines.append(f"• {label}: min {best_rec['price']:.0f} € ({best_p.name} · {best_rec['source']}{med_txt})")
         else:
             lines.append(f"• {label}: nessun minimo registrato")
     if priced_cats:
@@ -140,12 +149,18 @@ def main() -> None:
     show_ex_vat = bool(ncfg.get("show_ex_vat", False))
     steal_ratio = float(ncfg.get("steal_ratio", 0.80))
     silent_good = bool(ncfg.get("silent_good_deals", True))
+    market_disc = float(ncfg.get("market_discount_ratio", 0.78))
+    market_min_s = int(ncfg.get("market_min_samples", 5))
+
+    for l in listings:
+        if l.price is not None and l.price >= l.product.min_price:
+            state.record_market_sample(l.product.id, l.condition, f"{l.source}:{l.item_id}", l.price)
 
     for l in sorted(listings, key=lambda x: (x.price is None, x.price or 0)):
         if state.is_seen(l.key):
             continue
         state.mark_seen(l.key)
-        ok, target = evaluate(l)
+        ok, target, med, n_s = evaluate(l, state, market_disc, market_min_s)
         prev = None
         if l.price is not None and l.price >= l.product.min_price:
             prev = state.record_price(l.product.id, l.price, l.source, l.url, today)
@@ -163,6 +178,8 @@ def main() -> None:
                 prev if prev and prev["price"] != l.price else None,
                 show_ex_vat=show_ex_vat,
                 tier=tier,
+                market_med=med,
+                market_n=n_s,
             )
             notifier.send(msg, reply_markup=markup, silent=(silent_good and tier == "good" and l.price is not None))
             sent += 1

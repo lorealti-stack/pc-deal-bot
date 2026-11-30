@@ -29,6 +29,8 @@ notify:
   show_ex_vat: false       # metti true per vedere anche la stima senza IVA (-22%) sul nuovo
   heartbeat_hour: 9        # ogni giorno alle 9 (ora italiana) riepilogo "bot vivo" + avanzamento build; null per disattivare
   fail_alert_after: 6      # avvisa se una fonte fallisce N volte di fila
+  market_discount_ratio: 0.78  # se >=5 annunci osservati, soglia automatica <= 78% della mediana di mercato (si abbassa da sola se calano i prezzi)
+  market_min_samples: 5
 
 telegram:
   max_age_hours: 12        # ignora post più vecchi (evita spam al primo avvio)
@@ -88,6 +90,7 @@ global_exclude:
   - '\b(no display|no signal|black screen|not working|untested|as[- ]is|defekt\w*|kein bild|bastler|ungetestet|kaputt|besch[aä]digt)\b'
   - '\bvram\b.*\b(ko|guast|rott|difett|probl|fail|error|bad|hs)\b|\b(ko|guast|rott|difett|probl|fail|error|bad|hs)\b.*\bvram\b'
   - '\b(senza|sans|sin|without|manca\w*)\s+(il\s+|la\s+|le\s+|i\s+)?(vetro|pannello|ventol[ae]|vitre|cristal|glass|panel)\b|\b(vetro rotto|vitre cass[eé]e?|cristal roto)\b'
+  - '\b(non l.ho mai testat[oa]|mai testat[oa]|vendut[oa] cos[iì] com.[eè]|piccolo difetto|ha un difetto|si riavvia|schermata blu|bsod|ventol[ae] non gir\w*|manca una ventola|pin stort[oi]|socket danneggiat\w*|vendo solo le ventole|solo le ventole|solo ventole|vendu en l.[eé]tat|en l.[eé]tat|sans garantie de fonctionnement|vendido tal cual|ventilador roto|no gira)\b'
   - '\b(solo scatola|scatola vuota|box vuot[oa]|empty box|only box|solo caja|sin tarjeta|sin grafica)\b'
   - '\b(cerco|compro|scambio|wtb|in cambio|swap|tausch\w*|échang\w*|echang\w*|contre|busco|cambio por|vendo solo)\b'
   # ricambi/accessori e "solo confezione" (Vinted mostra anche annunci FR/DE/ES)

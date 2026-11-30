@@ -17,6 +17,11 @@ BOX_RE = re.compile(r"^product-item-id-(\d+)$")
 BAD_COND_RE = re.compile(r"non soddisfacente|poor|incompleto", re.I)
 
 
+def _snippet(text: str, limit: int = 160) -> str:
+    clean = re.sub(r"\s+", " ", text or "").strip()
+    return (clean[:limit - 1].rstrip() + "…") if len(clean) > limit else clean
+
+
 def _fetch_description(s, url: str) -> str:
     try:
         txt = get(s, url).text
@@ -34,6 +39,9 @@ def _fetch_description(s, url: str) -> str:
 
 def run(products, state, cfg) -> list:
     vcfg = cfg.get("vinted", {})
+    ncfg = cfg.get("notify", {})
+    disc = float(ncfg.get("market_discount_ratio", 0.78))
+    min_s = int(ncfg.get("market_min_samples", 5))
     base = vcfg.get("domain", "https://www.vinted.it")
     s = session()
     get(s, base + "/")  # cookie di sessione come un normale browser
@@ -41,9 +49,12 @@ def run(products, state, cfg) -> list:
     for p in products:
         if not p.vinted or not p.search_ceiling:
             continue
+        target = p.target("used")
+        med, _ = state.market_median(p.id, "used", min_s)
+        eff_target = min(target, round(med * disc, 2)) if (target is not None and med is not None) else target
         for q in p.queries[: vcfg.get("queries_per_product", 1)]:
             url = (f"{base}/catalog?search_text={quote_plus(q)}&order=newest_first"
-                   f"&price_to={int(p.search_ceiling)}&currency=EUR")
+                   f"&price_to={int(p.search_ceiling * 1.40)}&currency=EUR")
             soup = BeautifulSoup(get(s, url).text, "html.parser")
             for box in soup.find_all(attrs={"data-testid": BOX_RE}):
                 iid = BOX_RE.match(box["data-testid"]).group(1)
@@ -74,11 +85,10 @@ def run(products, state, cfg) -> list:
                     condition="used",                       # privato = niente garanzia negozio
                     note=f"Condizioni: {cond_txt} · prezzo con protezione acquisti, spedizione esclusa",
                 )
-                target = p.target("used")
                 if (
                     listing.price is not None
-                    and target is not None
-                    and p.min_price <= listing.price <= target
+                    and eff_target is not None
+                    and p.min_price <= listing.price <= eff_target
                     and not state.is_seen(listing.key)
                 ):
                     polite_pause(0.4, 0.8)
@@ -87,7 +97,9 @@ def run(products, state, cfg) -> list:
                         print(f"[vinted] scartato da descrizione: {title} ({listing.url})")
                         continue
                     if desc:
-                        listing.note += " · desc verificata"
+                        listing.note += f' · 💬 "{_snippet(desc)}"'
+                    else:
+                        listing.note += " · ⚠️ descrizione non leggibile, verifica tu!"
                 out.append(listing)
             polite_pause()
     return out
