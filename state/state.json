@@ -96,6 +96,12 @@
    "source": "Vinted",
    "url": "https://www.vinted.it/items/8543497712-bonjour-je-vend-mon-alimentation-msi-mag-a650bn-jamais-utilise-il-y-a-pas-la-boite-dorigine"
   },
+  "ssd_1tb_alt": {
+   "date": "2026-11-30",
+   "price": 147.23,
+   "source": "Telegram @trackdrop",
+   "url": "https://www.amazon.it/dp/B0DC8VPSHV/?smid=A1HO9729ND375Y&m=A1HO9729ND375Y&aod=1&tag=trackdrop-21"
+  },
   "ssd_nv3_1tb": {
    "date": "2026-11-28",
    "price": 90.0,
@@ -112,7 +118,7 @@
  },
  "meta": {
   "heartbeat": "2026-11-29",
-  "last_run": "2026-11-30T06:48:02+01:00"
+  "last_run": "2026-11-30T08:34:54+01:00"
  },
  "recent_alerts": {
   "case_atx_alt|new": {
@@ -139,6 +145,7 @@
   "074e83b381cce11b": 1795873412,
   "088aed53c86fc321": 1795873411,
   "0f348886abb0a807": 1795873411,
+  "1292126fac60a706": 1796024227,
   "138a99a1d2a8fc47": 1795873411,
   "13e601e217166403": 1795873415,
   "16f9ec0cf80cfbe6": 1795873411,
@@ -148,6 +155,7 @@
   "1fd784b97e2f19a3": 1795873411,
   "20aa71e94cd771f2": 1795873411,
   "21fdffd73c702cdd": 1795978448,
+  "222a6b26679d5695": 1796024227,
   "262684c56b364ade": 1795873415,
   "27a6048959ab5cb3": 1795873412,
   "2820f5fef473e789": 1795873411,
@@ -175,6 +183,7 @@
   "47b494b83ca103a7": 1795996125,
   "4990c7b8260ab80c": 1795982210,
   "4a3e6b9a62e9ec97": 1795873909,
+  "4b6c72be5d05d4e6": 1796024227,
   "4becce02de2b3c81": 1795873414,
   "4c59f4291510dae2": 1795873411,
   "4fb4ff96b65350a3": 1795873411,
@@ -203,6 +212,7 @@
   "7312b20f5a78b3d4": 1795873413,
   "75aa28986e8c2bc8": 1795873411,
   "760b14e2b80e6696": 1795873412,
+  "77d6ed5c04d14964": 1796024227,
   "787c05b53d37c41f": 1795873412,
   "79b821b9ced03879": 1795873415,
   "7a132deabff58e22": 1795873414,
@@ -239,6 +249,7 @@
   "ba60ce5112751b58": 1796017814,
   "bb43e09d86588e81": 1795992577,
   "bf20f79492762923": 1795873909,
+  "bf6a539eba6cfffc": 1796024227,
   "c40dce23f2f3f03e": 1795944485,
   "c567f17ce40a98c8": 1795873412,
   "c7facb1a91ed8f8c": 1795989028,
@@ -275,19 +286,19 @@
   "fe6453fa66893962": 1795873412
  },
  "tg_last": {
-  "MTTVIDEO": 70698,
+  "MTTVIDEO": 70699,
   "MVOfferte": 22462,
-  "OffertebyWalterinho": 88,
-  "SalottoTech": 322727,
+  "OffertebyWalterinho": 90,
+  "SalottoTech": 322734,
   "assemblarepconline": 23915,
-  "bestbuyHD": 72930,
+  "bestbuyHD": 72935,
   "bombeofferte": 4502,
-  "codici_sconto": 47898,
-  "essedihardware_offerte": 68975,
+  "codici_sconto": 47899,
+  "essedihardware_offerte": 68977,
   "gizdeals": 207047,
-  "prodigeekOfferte": 28229,
-  "prophecytechofferte": 52532,
-  "trackdrop": 5117,
-  "vereoffertetech": 58684
+  "prodigeekOfferte": 28231,
+  "prophecytechofferte": 52538,
+  "trackdrop": 5128,
+  "vereoffertetech": 58685
  }
 }
