@@ -43,6 +43,13 @@ def parse_post(text: str, products, source: str, post_id: str, post_url: str) ->
     for i, line in enumerate(lines):
         clean_line = URL_RE.sub("", line)
         for p in match_products(products, clean_line):
+            # contesto intestazione (es. "♻️ AMAZON SECONDA MANO") fino a 3 righe sopra
+            prev_lines = []
+            for prev in reversed(lines[max(0, i - 3):i]):
+                if match_products(products, URL_RE.sub("", prev)) or SPLIT_RE.match(prev):
+                    break
+                prev_lines.append(prev)
+            header_ctx = "\n".join(reversed(prev_lines))
             # finestra: riga prodotto + max 8 righe successive, interrotta dal prodotto/footer seguente
             window = [line]
             for nxt in lines[i + 1:i + 9]:
@@ -62,7 +69,7 @@ def parse_post(text: str, products, source: str, post_id: str, post_url: str) ->
                 url=urls[0] if urls else post_url,
                 product=p,
                 price=price,
-                condition="used" if USED_RE.search(wtext) else "new",
+                condition="used" if USED_RE.search(header_ctx + "\n" + wtext) else "new",
                 coupon=find_coupon(wtext),
                 post_url=post_url,
             ))

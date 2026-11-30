@@ -171,7 +171,7 @@ def main() -> None:
     print(f"Totale annunci pertinenti: {len(listings)} · avvisi inviati: {sent}")
 
     hb = ncfg.get("heartbeat_hour")
-    if args.heartbeat or (hb is not None and now.hour == int(hb) and state.meta.get("heartbeat") != today):
+    if args.heartbeat or (hb is not None and now.hour >= int(hb) and state.meta.get("heartbeat") != today):
         notifier.send(build_heartbeat(now, health, products, state, cfg))
         state.meta["heartbeat"] = today
 
