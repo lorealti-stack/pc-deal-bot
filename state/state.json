@@ -12,35 +12,17 @@
    "source": "Vinted",
    "url": "https://www.vinted.it/items/10882646840-msi-pro-b760m-p-ddr4"
   },
-  "case_atx_alt": {
-   "date": "2026-11-30",
-   "price": 32.2,
-   "source": "Vinted",
-   "url": "https://www.vinted.it/items/10926496063-case-pc-corsair-4000d-airflow-nero-senza-vetro-e-ventole"
-  },
   "case_cc560": {
    "date": "2026-11-28",
    "price": 53.2,
    "source": "Vinted",
    "url": "https://www.vinted.it/items/8055773162-gabinete-deepcool-cc560-argb-v2"
   },
-  "case_h5flow": {
-   "date": "2026-11-30",
-   "price": 16.45,
-   "source": "Vinted",
-   "url": "https://www.vinted.it/items/10746114099-coppia-ventole-nzxt-120mm-stock-case-nzxt-h5-flow"
-  },
   "case_matx_budget": {
    "date": "2026-11-30",
    "price": 30.0,
    "source": "Wallapop",
    "url": "https://it.wallapop.com/item/torre-msi-mag-forge-m100r-blanca-1328761508"
-  },
-  "case_s25w": {
-   "date": "2026-11-28",
-   "price": 30.0,
-   "source": "Wallapop",
-   "url": "https://it.wallapop.com/item/sharkoon-s25-w-usb-3-0-con-ventana-negra-000147-1150649274"
   },
   "cooler_alt": {
    "date": "2026-11-28",
@@ -71,24 +53,6 @@
    "price": 357.7,
    "source": "Vinted",
    "url": "https://www.vinted.it/items/10454616981-rx-6750-xt"
-  },
-  "gpu_alt_other": {
-   "date": "2026-11-30",
-   "price": 275.0,
-   "source": "Wallapop",
-   "url": "https://it.wallapop.com/item/asus-dual-geforce-rtx-3070-8gb-averiada-1326752944"
-  },
-  "gpu_nvidia_budget_used": {
-   "date": "2026-11-30",
-   "price": 145.0,
-   "source": "Wallapop",
-   "url": "https://it.wallapop.com/item/rtx-2060-8gb-gigabyte-rota-artefactos-1286344087"
-  },
-  "gpu_nvidia_mid_used": {
-   "date": "2026-11-30",
-   "price": 158.2,
-   "source": "Vinted",
-   "url": "https://www.vinted.it/items/10083094125-rtx-3060-ti-probleme-de-vram"
   },
   "gpu_rx6600": {
    "date": "2026-11-30",

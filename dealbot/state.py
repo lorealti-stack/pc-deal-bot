@@ -35,7 +35,7 @@ class State:
         price: float | None,
         has_coupon: bool,
         cooldown_hours: float = 24,
-        min_drop: float = 2.0,
+        min_drop: float = 5.0,
     ) -> bool:
         key = f"{product_id}|{condition}"
         prev = self.recent_alerts.get(key)

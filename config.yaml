@@ -22,9 +22,9 @@ sources:            # metti false per spegnere una fonte
 bought_categories: []
 
 notify:
-  max_alerts_per_run: 15
-  dedup_hours: 24          # evita doppioni tra i 17 canali Telegram per lo stesso prodotto/prezzo
-  steal_ratio: 0.80        # <= 80% della soglia = 🚨 AFFARE ASSURDO (suona); tra 80% e 100% = 👍 Offerta discreta
+  max_alerts_per_run: 8
+  dedup_hours: 24          # evita doppioni tra i 22 canali Telegram per lo stesso prodotto/prezzo
+  steal_ratio: 0.82        # <= 82% della soglia = 🚨 AFFARE ASSURDO (suona); tra 82% e 100% = 👍 Offerta discreta
   silent_good_deals: true  # le offerte discrete arrivano silenziose su Telegram, gli affari assurdi suonano
   show_ex_vat: false       # metti true per vedere anche la stima senza IVA (-22%) sul nuovo
   heartbeat_hour: 9        # ogni giorno alle 9 (ora italiana) riepilogo "bot vivo" + avanzamento build; null per disattivare
@@ -81,6 +81,13 @@ ebay:
 global_exclude:
   - '\b(rott[oaie]|guast[oaie]|difettos[oaie]|non funzionant[ei]|per ricambi|da riparare)\b'
   - '\b(averiad[oa]|estropead[oa]|defectuos[oa]|no funciona|sin funcionar|para piezas|pour pi[eè]ces|pour pieces|hs|broken|faulty|for parts|bent pins?|pin piegat[oi])\b'
+  - '\b(probl[eè]m[aei]?|problemas?|artefatt[oi]|artefact[os]?|artifacts?|rot[oa]s?|dañad[oa]s?|fall[oa]|fallando|averiad[oa]s?)\b'
+  - '\b(d[eé]fectueu\w*|en panne|panne|ne fonctionne pas|ne marche pas|ne s.allume pas|ne d[eé]marre pas|[eé]cran noir|pas d.affichage|sans image|[aà] r[eé]parer|pour bricoleur|non test[eé]e?)\b'
+  - '\b(no da video|no da imagen|sin video|sin imagen|pantalla negra|no enciende|no arranca|para reparar|sin probar|no probad[oa])\b'
+  - '\b(schermo nero|no video|nessun segnale|non d[aà] segnale|non si accende|non parte|non funziona|si spegne|non testat[oa]|da testare|non so se funziona|visto e piaciuto|errore 43|codice 43|code 43|error 43|reballing)\b'
+  - '\b(no display|no signal|black screen|not working|untested|as[- ]is|defekt\w*|kein bild|bastler|ungetestet|kaputt|besch[aä]digt)\b'
+  - '\bvram\b.*\b(ko|guast|rott|difett|probl|fail|error|bad|hs)\b|\b(ko|guast|rott|difett|probl|fail|error|bad|hs)\b.*\bvram\b'
+  - '\b(senza|sans|sin|without|manca\w*)\s+(il\s+|la\s+|le\s+|i\s+)?(vetro|pannello|ventol[ae]|vitre|cristal|glass|panel)\b|\b(vetro rotto|vitre cass[eé]e?|cristal roto)\b'
   - '\b(solo scatola|scatola vuota|box vuot[oa]|empty box|only box|solo caja|sin tarjeta|sin grafica)\b'
   - '\b(cerco|compro|scambio|wtb|in cambio|swap|tausch\w*|échang\w*|echang\w*|contre|busco|cambio por|vendo solo)\b'
   # ricambi/accessori e "solo confezione" (Vinted mostra anche annunci FR/DE/ES)
@@ -106,8 +113,8 @@ categories:
     min_price: 30
     exclude: ['\b(notebook|laptop|assemblato|preassemblato)\b', '\bi[3579][ -]?\d{4,5}\w*\b|\b(ryzen|rtx)\b', '\b(2|4) ?tb\b', '\b(256|500|512) ?gb\b']
   case:
-    min_price: 15
-    exclude: ['\b(cpu|i5|i7|ryzen|rtx|rx ?\d{4})\b']
+    min_price: 22
+    exclude: ['\b(cpu|i5|i7|ryzen|rtx|rx ?\d{4})\b', '\b(coppia|set|kit|pack|lot|lotto|solo|only|2x|3x)\s+(di\s+)?(ventol[ae]|fans?|ventilateur\w*|ventilador\w*)', '^(ventol[ae]|fans?|ventilateur\w*|ventilador\w*)\b', '\b(filtro|dust filter|polvere|filtre|viti|screws|staffa|bracket|supporto|riser|vertical mount|hub|controller)\b']
   gpu:
     min_price: 100
     exclude: ['\b(notebook|laptop|mini ?pc|assemblato|preassemblato)\b', '\bi[3579][ -]?\d{4,5}\w*\b|\bryzen [3579]\b', '\bram\b.*\bssd\b|\bssd\b.*\bram\b', '\b(waterblock|backplate|staffa|bracket|supporto|riser|ventol[ae]|cavo)\b']
@@ -118,29 +125,29 @@ products:
     name: Intel Core i5-14400F
     category: cpu
     match_any: ['\b(i5[ -]?)?14400f?\b']
-    max_new: 132
-    max_used: 108
+    max_new: 118
+    max_used: 90
     queries: ['i5 14400f']
   - id: i5_13400f
     name: Intel Core i5-13400F (alternativa)
     category: cpu
     match_any: ['\b(i5[ -]?)?13400f?\b']
-    max_new: 118
-    max_used: 92
+    max_new: 105
+    max_used: 78
     queries: ['i5 13400f']
   - id: i5_13500_14500
     name: Intel Core i5-13500 / i5-14500 (alternativa superiore)
     category: cpu
     match_any: ['\b(i5[ -]?)?(13500|14500)\b']
-    max_new: 155
-    max_used: 120
+    max_new: 138
+    max_used: 105
     queries: ['i5 14500']
   - id: i5_12400f
     name: Intel Core i5-12400F (alternativa economica)
     category: cpu
     match_any: ['\b(i5[ -]?)?12400f?\b']
-    max_new: 100
-    max_used: 75
+    max_new: 85
+    max_used: 60
     queries: ['i5 12400f']
     ldlc: false
     mediaworld: false
@@ -148,8 +155,8 @@ products:
     name: Intel Core i5-12600K / 12600KF (alternativa LGA 1700)
     category: cpu
     match_any: ['\b(i5[ -]?)?12600kf?\b']
-    max_new: 135
-    max_used: 105
+    max_new: 120
+    max_used: 90
     queries: ['i5 12600k']
     ldlc: false
     mediaworld: false
@@ -157,8 +164,8 @@ products:
     name: AMD Ryzen 5 5600/5600X / Ryzen 7 5700X [AM4 - solo con mobo B550]
     category: cpu
     match_any: ['\bryzen [57] ?(5600x?|5700x)\b']
-    max_new: 110
-    max_used: 78
+    max_new: 98
+    max_used: 68
     queries: ['ryzen 5 5600']
     ldlc: false
     mediaworld: false
@@ -169,16 +176,16 @@ products:
     category: mobo
     match_any: ['b760m[ -]?p\b']
     match_all: ['ddr4|\bd4\b']
-    max_new: 88
-    max_used: 65
+    max_new: 75
+    max_used: 52
     queries: ['msi b760m-p ddr4']
   - id: b760m_ddr4_alt
     name: Scheda B760/B760M DDR4 4 slot (alternativa)
     category: mobo
     match_any: ['b760m[ -]?a\b', 'b760m ds3h', 'b760m aorus elite', 'b760m[ -]?plus', 'b760m pro rs', 'b760m gaming x', 'b760 gaming plus', 'b760[ -]?p\b', 'b760 ds3h', 'b760[ -]?plus']
     match_all: ['ddr4|\bd4\b']
-    max_new: 98
-    max_used: 75
+    max_new: 85
+    max_used: 60
     queries: ['b760m ddr4']
     ldlc: false
     mediaworld: false
@@ -187,8 +194,8 @@ products:
     category: mobo
     match_any: ['b660m ds3h', 'b660m gaming x', 'b660m[ -]?a\b', 'b660m[ -]?p\b', 'b660m pro rs', 'b660m[ -]?plus', 'b660[ -]?a pro', 'b660[ -]?plus', 'b660 gaming x']
     match_all: ['ddr4|\bd4\b']
-    max_new: 78
-    max_used: 55
+    max_new: 68
+    max_used: 48
     queries: ['b660m ddr4']
     ldlc: false
     mediaworld: false
@@ -196,8 +203,8 @@ products:
     name: Scheda B550/B550M DDR4 4 slot [AM4 - solo con CPU Ryzen]
     category: mobo
     match_any: ['b550m[ -]?pro[ -]?vdh', 'b550[ -]?a pro', 'b550 gaming plus', 'b550m ds3h', 'b550m aorus elite', 'b550 gaming x', 'b550m[ -]?a\b', 'b550[ -]?plus', 'b550m pro4']
-    max_new: 80
-    max_used: 55
+    max_new: 72
+    max_used: 50
     queries: ['b550m pro-vdh']
     ldlc: false
     mediaworld: false
@@ -207,15 +214,15 @@ products:
     name: MSI MAG A650BN 650W Bronze
     category: psu
     match_any: ['a650bn']
-    max_new: 55
-    max_used: 38
+    max_new: 46
+    max_used: 28
     queries: ['msi a650bn']
   - id: psu_650_alt
     name: Alimentatore 650W Bronze/Gold (alternativa)
     category: psu
     match_any: ['\bcx650f?\b', 'mwe 650', '\brm650e?\b', 'system power 10.*650', 'a650gl']
-    max_new: 58
-    max_used: 40
+    max_new: 48
+    max_used: 32
     queries: ['alimentatore 650w bronze']
     vinted: false
     wallapop: false
@@ -225,8 +232,8 @@ products:
     name: Alimentatore 550W-650W affidabile (alternativa economica)
     category: psu
     match_any: ['a550bn', '\bcx550f?\b', 'mwe 550', 'system power 10.*550', 'pk[56]50d', 'pl[56]50d', 'rebel p(15|20).*650', '\bcv650\b', 'b12 bc[- ]?(550|650)', 'smart bm3.*650']
-    max_new: 48
-    max_used: 32
+    max_new: 40
+    max_used: 24
     queries: ['msi a550bn']
     ldlc: false
     mediaworld: false
@@ -236,15 +243,15 @@ products:
     name: Thermalright Assassin X 120 Refined SE
     category: cooler
     match_any: ['assassin x ?120']
-    max_new: 20
-    max_used: 14
+    max_new: 14
+    max_used: 9
     queries: ['thermalright assassin x 120']
   - id: cooler_alt
     name: Dissipatore Thermalright/DeepCool (alternativa)
     category: cooler
     match_any: ['peerless assassin 120', 'phantom spirit 120', 'deepcool ak400']
-    max_new: 32
-    max_used: 22
+    max_new: 25
+    max_used: 16
     queries: ['thermalright peerless assassin 120']
     ldlc: false
     mediaworld: false
@@ -252,8 +259,8 @@ products:
     name: Dissipatore 120mm economico (Assassin Spirit / Burst / Arctic 36 / AG400 / SE-214-XT)
     category: cooler
     match_any: ['assassin spirit 120', 'burst assassin 120', 'assassin king 120', 'se-?214-?xt', 'freezer 36', 'deepcool ag400']
-    max_new: 22
-    max_used: 14
+    max_new: 15
+    max_used: 10
     queries: ['thermalright assassin spirit 120']
     ldlc: false
     mediaworld: false
@@ -264,24 +271,24 @@ products:
     category: ssd
     match_any: ['\bnv3\b']
     match_all: ['\b1 ?tb\b|1000 ?gb']
-    max_new: 105
-    max_used: 75
+    max_new: 88
+    max_used: 60
     queries: ['kingston nv3 1tb']
   - id: ssd_p3plus_1tb
     name: Crucial P3 Plus 1TB
     category: ssd
     match_any: ['p3 ?plus']
     match_all: ['\b1 ?tb\b|1000 ?gb']
-    max_new: 105
-    max_used: 75
+    max_new: 88
+    max_used: 60
     queries: ['crucial p3 plus 1tb']
   - id: ssd_1tb_alt
     name: SSD NVMe 1TB (alternativa)
     category: ssd
     match_any: ['\bp310\b', '\bsn5000\b', '\bsn770\b', '\bsn580\b', '\bsn7100\b', '\bsn850x\b', '990 evo', '990 pro', '980 pro', '\bt500\b', 'fury renegade', '\bmp44l\b', 'exceria plus', 'p5 plus', '\bnm790\b', '\bkc3000\b']
     match_all: ['\b1 ?tb\b|1000 ?gb']
-    max_new: 115
-    max_used: 80
+    max_new: 98
+    max_used: 68
     queries: ['ssd nvme 1tb']
     vinted: false
     wallapop: false
@@ -292,8 +299,8 @@ products:
     category: ssd
     match_any: ['crucial p3\b(?! ?plus)', 'kingston nv2\b', 'exceria g[23]', '\bsn570\b', '\bnm620\b', '\bnm710\b', 'fanxiang s(880|500)', 'netac nv(7000|3000)', 'p400 lite', '\bud90\b', 'cras c910']
     match_all: ['\b1 ?tb\b|1000 ?gb']
-    max_new: 95
-    max_used: 65
+    max_new: 80
+    max_used: 55
     queries: ['ssd nvme 1tb']
     ldlc: false
     mediaworld: false
@@ -303,30 +310,30 @@ products:
     name: DeepCool CC560 / CC560 V2
     category: case
     match_any: ['cc560']
-    max_new: 58
-    max_used: 38
+    max_new: 48
+    max_used: 28
     queries: ['deepcool cc560']
   - id: case_h5flow
     name: NZXT H5 Flow
     category: case
     match_any: ['h5 flow']
-    max_new: 75
-    max_used: 50
+    max_new: 62
+    max_used: 38
     queries: ['nzxt h5 flow']
   - id: case_atx_alt
     name: Case ATX mesh airflow (alternativa)
     category: case
     match_any: ['4000d airflow', 'air 903', 'xt pro\b', 'mag forge (100[rm]|112r|120a|320r)', 'pop air', 'montech x3 mesh', 'matrexx 55 mesh', 'nova mesh(?! m\b)', 'ventum 200 air', 'antec ax(20|61)', 'zalman i3 neo']
-    max_new: 55
-    max_used: 36
+    max_new: 45
+    max_used: 28
     queries: ['corsair 4000d airflow']
     wallapop: true
   - id: case_matx_budget
     name: Case Micro-ATX mesh economico [solo mobo Micro-ATX]
     category: case
     match_any: ['mag forge m100[ra]', 'montech air 100', 'deepcool (ch370|cc360)', 'q300l', 'nova mesh m\b', 'tecware forge m\b']
-    max_new: 45
-    max_used: 28
+    max_new: 38
+    max_used: 22
     queries: ['msi mag forge m100']
     ldlc: false
     mediaworld: false
@@ -336,15 +343,15 @@ products:
     name: Intel Arc B580 12GB
     category: gpu
     match_any: ['\bb580\b']
-    max_new: 310
-    max_used: 250
+    max_new: 285
+    max_used: 225
     queries: ['arc b580']
   - id: gpu_6700xt
     name: Sapphire/AMD RX 6700 XT 12GB
     category: gpu
     match_any: ['6700 ?xt']
-    max_new: 290
-    max_used: 250
+    max_new: 260
+    max_used: 205
     queries: ['rx 6700 xt']
     ldlc: false
     mediaworld: false
@@ -352,15 +359,15 @@ products:
     name: GPU AMD alternativa (6750 XT / 6800 / 7600 XT / 9060 XT 16GB)
     category: gpu
     match_any: ['6750 ?xt', 'rx ?6800\b', '7600 ?xt', '9060 ?xt.*16 ?gb|16 ?gb.*9060 ?xt']
-    max_new: 340
-    max_used: 265
+    max_new: 310
+    max_used: 230
     queries: ['rx 6750 xt', 'rx 7600 xt']
   - id: gpu_alt_other
     name: GPU alternativa (Arc B570 / RTX 3060 12GB / RTX 3070 / RTX 5060)
     category: gpu
     match_any: ['\bb570\b', '\b3060\b(?!\s?ti).*12 ?gb|12 ?gb.*\b3060\b(?!\s?ti)', '\b3070\b(?!\s?ti)', '\b5060\b(?!\s?ti)']
-    max_new: 280
-    max_used: 230
+    max_new: 255
+    max_used: 200
     queries: ['rtx 3070', 'arc b570']
     ldlc: false
     mediaworld: false
@@ -368,8 +375,8 @@ products:
     name: AMD RX 6600 / 6600 XT / 6650 XT / RX 7600 8GB (economica)
     category: gpu
     match_any: ['\brx ?6600( ?xt)?\b(?!\s?m)', 'radeon.*6600( ?xt)?\b(?!\s?m)', '6650 ?xt', '\brx ?7600\b(?! ?xt)']
-    max_new: 210
-    max_used: 165
+    max_new: 185
+    max_used: 130
     queries: ['rx 6600']
     ldlc: false
     mediaworld: false
@@ -377,8 +384,8 @@ products:
     name: NVIDIA RTX 3060 Ti / RTX 4060 / RX 6700 10GB (alternativa economica)
     category: gpu
     match_any: ['\b3060 ?ti\b', '\b4060\b(?!\s?ti)', '\brx ?6700\b(?! ?xt)']
-    max_new: 250
-    max_used: 205
+    max_new: 230
+    max_used: 175
     queries: ['rtx 3060 ti']
     ldlc: false
     mediaworld: false
@@ -386,8 +393,8 @@ products:
     name: NVIDIA RTX 2060 Super / RTX 2070 / 2070 Super (ultra-economica usata)
     category: gpu
     match_any: ['\b2060 ?super\b', '\b2070( ?super)?\b']
-    max_new: 160
-    max_used: 140
+    max_new: 145
+    max_used: 115
     queries: ['rtx 2070']
     ldlc: false
     mediaworld: false

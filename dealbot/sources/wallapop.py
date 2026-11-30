@@ -44,7 +44,8 @@ def run(products, state, cfg) -> list:
                     continue
                 title = it.get("title") or ""
                 desc = it.get("description") or ""
-                if not p.matches(title) or p.is_excluded_description(desc):
+                slug_txt = str(it.get("web_slug") or "").replace("-", " ")
+                if not p.matches(title) or p.is_excluded_description(desc) or p.is_excluded_description(slug_txt):
                     continue
                 loc = it.get("location") or {}
                 city = loc.get("city") or "?"

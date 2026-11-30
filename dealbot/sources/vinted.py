@@ -1,6 +1,8 @@
 """Vinted: legge la pagina pubblica dei risultati di ricerca (ordinati per più recenti)."""
 from __future__ import annotations
 
+import html
+import json
 import re
 from urllib.parse import quote_plus
 
@@ -12,6 +14,22 @@ from ..models import Listing
 
 NAME = "vinted"
 BOX_RE = re.compile(r"^product-item-id-(\d+)$")
+BAD_COND_RE = re.compile(r"non soddisfacente|poor|incompleto", re.I)
+
+
+def _fetch_description(s, url: str) -> str:
+    try:
+        txt = get(s, url).text
+    except Exception:
+        return ""
+    m = re.search(r'"description":"((?:[^"\\]|\\.)*)"', txt)
+    if m:
+        try:
+            return json.loads('"' + m.group(1) + '"')
+        except Exception:
+            pass
+    m = re.search(r'<meta[^>]+name="description"[^>]+content="([^"]+)"', txt, re.I)
+    return html.unescape(m.group(1)) if m else ""
 
 
 def run(products, state, cfg) -> list:
@@ -37,18 +55,39 @@ def run(products, state, cfg) -> list:
                 title = re.split(r", (?:Brand|Marca|Condizioni|Taglia):", alt)[0]
                 if not p.matches(title):
                     continue
+                href = link["href"]
+                item_url = (base + href.split("?")[0]) if href.startswith("/") else href
+                if p.is_excluded_description(href.replace("-", " ")):
+                    continue
                 prices = find_prices(alt)
                 cond = re.search(r"Condizioni: ([^,]+)", alt)
-                href = link["href"]
-                out.append(Listing(
+                cond_txt = cond.group(1) if cond else "?"
+                if BAD_COND_RE.search(cond_txt):
+                    continue
+                listing = Listing(
                     source="Vinted",
                     item_id=iid,
                     title=title,
-                    url=(base + href.split("?")[0]) if href.startswith("/") else href,
+                    url=item_url,
                     product=p,
                     price=prices[-1] if prices else None,   # include la Protezione acquisti
                     condition="used",                       # privato = niente garanzia negozio
-                    note=f"Condizioni: {cond.group(1) if cond else '?'} · prezzo con protezione acquisti, spedizione esclusa",
-                ))
+                    note=f"Condizioni: {cond_txt} · prezzo con protezione acquisti, spedizione esclusa",
+                )
+                target = p.target("used")
+                if (
+                    listing.price is not None
+                    and target is not None
+                    and p.min_price <= listing.price <= target
+                    and not state.is_seen(listing.key)
+                ):
+                    polite_pause(0.4, 0.8)
+                    desc = _fetch_description(s, listing.url)
+                    if desc and p.is_excluded_description(desc):
+                        print(f"[vinted] scartato da descrizione: {title} ({listing.url})")
+                        continue
+                    if desc:
+                        listing.note += " · desc verificata"
+                out.append(listing)
             polite_pause()
     return out
