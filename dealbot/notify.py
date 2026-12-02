@@ -61,6 +61,8 @@ def format_alert(
             badge = "🤝 <b>TRATTABILE (fai offerta)</b>\n💬"
         else:
             badge = "👍 <b>Offerta discreta</b>\n💡"
+        if p.optional:
+            badge = "🎲 <b>PIANO B (ERRORE PREZZO)</b>\n" + badge
         head = f"{badge} <b>{e(p.name)}</b> a <b>{_fmt_eur(listing.price)}</b>"
         if show_ex_vat and listing.condition == "new":
             head += f" (~{_fmt_eur(listing.price / 1.22)} netto IVA)"

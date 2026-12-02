@@ -41,7 +41,7 @@ def run(products, state, cfg) -> list:
         if not p.ebay or not p.search_ceiling:
             continue
         q = p.queries[0]
-        flt = (f"price:[{int(p.min_price)}..{int(p.search_ceiling)}],priceCurrency:EUR,"
+        flt = (f"price:[{int(p.min_price)}..{int(p.search_ceiling * 1.20)}],priceCurrency:EUR,"
                "buyingOptions:{FIXED_PRICE|BEST_OFFER},deliveryCountry:IT")
         r = requests.get("https://api.ebay.com/buy/browse/v1/item_summary/search", headers=headers,
                          params={"q": q, "filter": flt, "sort": "newlyListed", "limit": 50}, timeout=25)

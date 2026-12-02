@@ -76,6 +76,7 @@ class Product:
     wallapop: bool = True
     ldlc: bool = True
     mediaworld: bool = True
+    optional: bool = False
     global_exclude: list[re.Pattern] = field(default_factory=list)
 
     def matches(self, text: str) -> bool:
@@ -127,6 +128,7 @@ def load_products(cfg: dict) -> list[Product]:
             wallapop=p.get("wallapop", True),
             ldlc=p.get("ldlc", True),
             mediaworld=p.get("mediaworld", True),
+            optional=bool(p.get("optional", False)),
             global_exclude=compiled_global,
         ))
     return products

@@ -22,8 +22,9 @@ CAT_LABELS = {
     "psu": "Alimentatore",
     "cooler": "Dissipatore",
     "ssd": "SSD 1TB",
-    "case": "Case ATX",
+    "case": "Case mesh",
     "gpu": "Scheda video",
+    "bonus_am5": "Piano B AM5 (errore prezzo)",
 }
 
 
@@ -85,10 +86,12 @@ def build_heartbeat(now: datetime, health: dict, products, state: State, cfg: di
     if health:
         lines += [f"• {k}: {v}" for k, v in health.items()]
 
-    # Riepilogo avanzamento build per categoria
+    # Riepilogo avanzamento build per categoria (esclude i bonus opzionali dal totale)
     by_cat: dict[str, list] = {}
+    bonus_by_cat: dict[str, list] = {}
     for p in products:
-        by_cat.setdefault(p.category, []).append(p)
+        target_map = bonus_by_cat if p.optional else by_cat
+        target_map.setdefault(p.category, []).append(p)
 
     lines += ["", f"🧩 Build: {len(bought)} comprate · {len(by_cat)} da prendere"]
     if bought:
@@ -112,6 +115,12 @@ def build_heartbeat(now: datetime, health: dict, products, state: State, cfg: di
             lines.append(f"• {label}: nessun minimo registrato")
     if priced_cats:
         lines.append(f"💶 Stima residua (sui minimi visti, {priced_cats}/{len(by_cat)}): ~{est_total:.0f} €")
+    for cat, plist in bonus_by_cat.items():
+        bests = [(state.best[p.id], p) for p in plist if p.id in state.best]
+        if bests:
+            best_rec, best_p = min(bests, key=lambda x: x[0]["price"])
+            label = CAT_LABELS.get(cat, cat)
+            lines.append(f"🎲 {label}: min {best_rec['price']:.0f} € ({best_p.name} · {best_rec['source']})")
     return "\n".join(lines)
 
 
