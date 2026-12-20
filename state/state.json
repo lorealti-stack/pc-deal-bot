@@ -242,11 +242,11 @@
   }
  },
  "fail": {
-  "ldlc": 0,
+  "ldlc": 1,
   "mediaworld": 1,
   "telegram_web": 0,
-  "vinted": 13,
-  "wallapop": 1
+  "vinted": 14,
+  "wallapop": 0
  },
  "market": {
   "b760m_ddr4_alt|new": {
@@ -302,7 +302,7 @@
    },
    "Wallapop:36e5qyv9ly6d": {
     "p": 112.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:mzn3rdl270jn": {
     "p": 55.0,
@@ -318,7 +318,7 @@
    },
    "Wallapop:nzxewodm1162": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pzpkl59q7kj3": {
     "p": 104.0,
@@ -330,11 +330,11 @@
    },
    "Wallapop:v6gpll9kd56e": {
     "p": 85.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:x6qq8n221y6y": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    }
   },
   "b760m_p_ddr4|used": {
@@ -762,7 +762,7 @@
    },
    "Wallapop:3zlmo8x5k2jx": {
     "p": 60.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:9jdwg8e5nn6k": {
     "p": 50.0,
@@ -770,7 +770,7 @@
    },
    "Wallapop:e65q001x3k6o": {
     "p": 60.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nzxe1mov2p62": {
     "p": 70.0,
@@ -1042,7 +1042,7 @@
    },
    "Wallapop:9jdwgq8dwd6k": {
     "p": 35.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:e65qx1g99m6o": {
     "p": 30.0,
@@ -1058,15 +1058,15 @@
    },
    "Wallapop:pzpklwlngmj3": {
     "p": 35.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:v6gp8wl7g26e": {
     "p": 24.9,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzy484qpkvz5": {
     "p": 20.0,
-    "ts": 1797766594
+    "ts": 1797770903
    }
   },
   "cooler_assassin_x120|new": {
@@ -1178,19 +1178,19 @@
    },
    "Wallapop:0j28ml74ddjy": {
     "p": 16.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:4z48wwwo18jy": {
     "p": 20.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:8z88y7g3noz3": {
     "p": 15.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:8z88ygq5rlz3": {
     "p": 15.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nz08k1gdr76o": {
     "p": 15.0,
@@ -1206,7 +1206,7 @@
    },
    "Wallapop:p618w7kvk7z5": {
     "p": 20.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:p618x8nqgxz5": {
     "p": 19.0,
@@ -1214,15 +1214,15 @@
    },
    "Wallapop:pj9410qdxv6e": {
     "p": 20.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:qjwrkky85e6o": {
     "p": 15.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:vjrex0xo2wzk": {
     "p": 15.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzvgwwr9ydzl": {
     "p": 15.0,
@@ -1294,11 +1294,11 @@
    },
    "Wallapop:p618lxxr8xz5": {
     "p": 19.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:qzmm73gnpyzv": {
     "p": 25.0,
-    "ts": 1797766594
+    "ts": 1797770903
    }
   },
   "gpu_3060_12gb|used": {
@@ -1344,7 +1344,7 @@
    },
    "Wallapop:mzn35ekwy0jn": {
     "p": 220.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:p618pm3747z5": {
     "p": 225.0,
@@ -1360,7 +1360,7 @@
    },
    "Wallapop:wzyr0v8ngp65": {
     "p": 260.0,
-    "ts": 1797766594
+    "ts": 1797770903
    }
   },
   "gpu_6700xt|used": {
@@ -1490,7 +1490,7 @@
    },
    "Wallapop:8j3834g8d1z9": {
     "p": 350.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:8z88y4log1z3": {
     "p": 320.0,
@@ -1498,7 +1498,7 @@
    },
    "Wallapop:e65q4nqor06o": {
     "p": 380.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:e65q4nr99p6o": {
     "p": 300.0,
@@ -1510,11 +1510,11 @@
    },
    "Wallapop:ejkm17rx9rzx": {
     "p": 350.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:mzn394omn2jn": {
     "p": 350.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nzxev7839162": {
     "p": 350.0,
@@ -1786,7 +1786,7 @@
    },
    "Wallapop:v6gplm9em56e": {
     "p": 375.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzvgxv5x5rzl": {
     "p": 475.0,
@@ -3480,11 +3480,11 @@
    },
    "Wallapop:0j28mq5lmmjy": {
     "p": 130.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:36e52rn2wq6d": {
     "p": 115.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:36e5l5qxxy6d": {
     "p": 95.0,
@@ -3496,11 +3496,11 @@
    },
    "Wallapop:4z48wpxx8ljy": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:8j383dw0d7z9": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:8j383l0k1lz9": {
     "p": 100.0,
@@ -3508,15 +3508,15 @@
    },
    "Wallapop:9jdwo93ow96k": {
     "p": 95.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:e65q481elg6o": {
     "p": 115.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:mzn398weekjn": {
     "p": 120.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nz087on7wd6o": {
     "p": 95.0,
@@ -3528,7 +3528,7 @@
    },
    "Wallapop:nzxe35gwvm62": {
     "p": 94.99,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nzxe3n3dk162": {
     "p": 97.0,
@@ -3536,7 +3536,7 @@
    },
    "Wallapop:nzxeoov9k762": {
     "p": 110.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:p618x3xvwxz5": {
     "p": 100.0,
@@ -3544,7 +3544,7 @@
    },
    "Wallapop:p618xepg25z5": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pj941odn3o6e": {
     "p": 110.0,
@@ -3552,19 +3552,19 @@
    },
    "Wallapop:pj943ov1rm6e": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pj948l3ykv6e": {
     "p": 120.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pzpkv0qdvkj3": {
     "p": 90.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:qjwrm3rl7w6o": {
     "p": 95.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:qjwromdxvg6o": {
     "p": 120.0,
@@ -3572,7 +3572,7 @@
    },
    "Wallapop:v6gp8rpel76e": {
     "p": 110.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:v6gp99n33l6e": {
     "p": 85.0,
@@ -3580,11 +3580,11 @@
    },
    "Wallapop:vjrelw7y4wzk": {
     "p": 94.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:w67v1k2xry6x": {
     "p": 110.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzvgx5vmk1zl": {
     "p": 95.0,
@@ -3596,7 +3596,7 @@
    },
    "Wallapop:wzyrdkmdg565": {
     "p": 95.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzyrdplv9265": {
     "p": 90.0,
@@ -3604,19 +3604,19 @@
    },
    "Wallapop:wzyrdv1y1e65": {
     "p": 104.84,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzyrm3geme65": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:x6qq50re8q6y": {
     "p": 95.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:x6qqro7ydo6y": {
     "p": 100.0,
-    "ts": 1797766594
+    "ts": 1797770903
    }
   },
   "i5_12600k|used": {
@@ -3662,7 +3662,7 @@
    },
    "Wallapop:0j28mk5wkvjy": {
     "p": 150.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pj94330pwo6e": {
     "p": 140.0,
@@ -3762,7 +3762,7 @@
    },
    "Wallapop:qjwrolwwv46o": {
     "p": 160.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:vjrewexmq9zk": {
     "p": 145.0,
@@ -3770,15 +3770,15 @@
    },
    "Wallapop:w67vq9oxv86x": {
     "p": 156.62,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:x6qqrqpxye6y": {
     "p": 139.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:xzoge23m75j9": {
     "p": 165.0,
-    "ts": 1797766594
+    "ts": 1797770903
    }
   },
   "i5_13500_14500|new": {
@@ -3930,7 +3930,7 @@
    },
    "Wallapop:8z88g93y58z3": {
     "p": 120.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:mzn3dyvppkjn": {
     "p": 135.0,
@@ -3938,11 +3938,11 @@
    },
    "Wallapop:nz087134r76o": {
     "p": 165.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nz0873wgye6o": {
     "p": 125.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nzxe35xvy562": {
     "p": 110.0,
@@ -3970,23 +3970,23 @@
    },
    "Wallapop:vjrel533elzk": {
     "p": 160.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:vjrelv542lzk": {
     "p": 165.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:vjreo37pg4zk": {
     "p": 140.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzvgwk5lndzl": {
     "p": 140.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:x6qqpp2y0o6y": {
     "p": 145.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:x6qqrxm4go6y": {
     "p": 139.0,
@@ -4182,11 +4182,11 @@
    },
    "Wallapop:8z88y71yw8z3": {
     "p": 44.99,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:9jdwgr3y9n6k": {
     "p": 50.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:e65q4pq0026o": {
     "p": 35.0,
@@ -4194,7 +4194,7 @@
    },
    "Wallapop:nz0874kv8d6o": {
     "p": 45.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nz087deler6o": {
     "p": 50.0,
@@ -4202,7 +4202,7 @@
    },
    "Wallapop:nz08ndlwpv6o": {
     "p": 69.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nzxe3d1vg762": {
     "p": 45.0,
@@ -4210,15 +4210,15 @@
    },
    "Wallapop:nzxeorrp7162": {
     "p": 60.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pzpknl5l54j3": {
     "p": 50.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pzpkppnkp9j3": {
     "p": 40.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:qzmm2goy1xzv": {
     "p": 30.0,
@@ -4230,15 +4230,15 @@
    },
    "Wallapop:w67v19yy286x": {
     "p": 45.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:w67v1n70096x": {
     "p": 68.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzvgv50l74zl": {
     "p": 50.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:wzvgwpq5rqzl": {
     "p": 30.0,
@@ -4250,7 +4250,7 @@
    },
    "Wallapop:x6qq5v1ooo6y": {
     "p": 50.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:xzogeg4r5lj9": {
     "p": 45.0,
@@ -4346,11 +4346,11 @@
    },
    "Wallapop:3zlmwwlv38jx": {
     "p": 65.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:4z48wg82rvjy": {
     "p": 84.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:nz08qpn5n76o": {
     "p": 60.0,
@@ -4362,15 +4362,15 @@
    },
    "Wallapop:pzpkpmy129j3": {
     "p": 95.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:pzpkvmnmlkj3": {
     "p": 63.0,
-    "ts": 1797766594
+    "ts": 1797770903
    },
    "Wallapop:w67v1kv1o96x": {
     "p": 95.0,
-    "ts": 1797766594
+    "ts": 1797770903
    }
   },
   "ryzen_am4_alt|used": {
@@ -4590,7 +4590,7 @@
  },
  "meta": {
   "heartbeat": "2026-12-20",
-  "last_run": "2026-12-20T13:01:57+01:00"
+  "last_run": "2026-12-20T13:46:32+01:00"
  },
  "recent_alerts": {
   "cooler_budget_alt|new": {
@@ -6042,24 +6042,24 @@
  "tg_last": {
   "MTTVIDEO": 70854,
   "MVOfferte": 22550,
-  "OffertebyWalterinho": 291,
-  "SalottoTech": 324648,
+  "OffertebyWalterinho": 292,
+  "SalottoTech": 324652,
   "andreagaleazzi": 7884,
   "assemblarepconline": 24185,
-  "bestbuyHD": 73445,
+  "bestbuyHD": 73446,
   "bombeofferte": 4516,
-  "codici_sconto": 48219,
+  "codici_sconto": 48220,
   "essedihardware_offerte": 69380,
   "gizdeals": 207461,
-  "hardwareByToms": 129773,
-  "offerteByToms": 147321,
+  "hardwareByToms": 129775,
+  "offerteByToms": 147322,
   "offertepcgaming": 29561,
   "offertesmartworld": 32218,
   "prezziimpossibili": 3205,
-  "prezzitech": 47254,
+  "prezzitech": 47255,
   "prodigeekOfferte": 28455,
-  "prophecytechofferte": 53299,
+  "prophecytechofferte": 53300,
   "trackdrop": 6009,
-  "vereoffertetech": 58982
+  "vereoffertetech": 58983
  }
 }
