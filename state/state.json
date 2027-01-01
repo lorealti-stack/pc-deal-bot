@@ -245,26 +245,26 @@
   "ldlc": 0,
   "mediaworld": 1,
   "telegram_web": 0,
-  "vinted": 25,
-  "wallapop": 15
+  "vinted": 26,
+  "wallapop": 16
  },
  "market": {
   "b760m_ddr4_alt|new": {
    "LDLC:/it-it/scheda/PB00536078.html": {
     "p": 142.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00536771.html": {
     "p": 117.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00570828.html": {
     "p": 93.55,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00574125.html": {
     "p": 116.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00580469.html": {
     "p": 110.95,
@@ -272,7 +272,7 @@
    },
    "LDLC:/it-it/scheda/PB00597692.html": {
     "p": 104.45,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00669642.html": {
     "p": 126.95,
@@ -284,11 +284,11 @@
    },
    "LDLC:/it-it/scheda/PB00722998.html": {
     "p": 130.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00732008.html": {
     "p": 123.95,
-    "ts": 1798771306
+    "ts": 1798800904
    }
   },
   "b760m_ddr4_alt|used": {
@@ -374,23 +374,23 @@
   "bonus_ddr5_32gb|new": {
    "LDLC:/it-it/scheda/PB00497123.html": {
     "p": 831.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00497124.html": {
     "p": 854.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00497125.html": {
     "p": 831.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00497126.html": {
     "p": 854.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00519091.html": {
     "p": 806.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00519097.html": {
     "p": 671.95,
@@ -398,35 +398,35 @@
    },
    "LDLC:/it-it/scheda/PB00548235.html": {
     "p": 831.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00561654.html": {
     "p": 690.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00575554.html": {
     "p": 892.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00616251.html": {
     "p": 846.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00616257.html": {
     "p": 825.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00616259.html": {
     "p": 849.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00630789.html": {
     "p": 844.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00630801.html": {
     "p": 1343.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00630878.html": {
     "p": 829.95,
@@ -434,7 +434,7 @@
    },
    "LDLC:/it-it/scheda/PB00645487.html": {
     "p": 755.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00645488.html": {
     "p": 777.95,
@@ -442,19 +442,19 @@
    },
    "LDLC:/it-it/scheda/PB00645669.html": {
     "p": 844.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00648113.html": {
     "p": 684.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00648117.html": {
     "p": 667.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00648118.html": {
     "p": 684.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00648119.html": {
     "p": 667.95,
@@ -466,35 +466,35 @@
    },
    "LDLC:/it-it/scheda/PB00654407.html": {
     "p": 827.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00654408.html": {
     "p": 849.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00665060.html": {
     "p": 1286.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00668626.html": {
     "p": 1343.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00668627.html": {
     "p": 1310.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00668629.html": {
     "p": 849.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00669816.html": {
     "p": 654.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00742029.html": {
     "p": 639.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "Telegram @OffertebyWalterinho:OffertebyWalterinho/345#0": {
     "p": 493.99,
@@ -806,10 +806,6 @@
     "p": 74.2,
     "ts": 1798184250
    },
-   "Vinted:11035393623": {
-    "p": 63.7,
-    "ts": 1796191832
-   },
    "Vinted:9585444296": {
     "p": 63.7,
     "ts": 1798184250
@@ -856,7 +852,7 @@
   "case_h5flow|new": {
    "LDLC:/it-it/scheda/PB00650334.html": {
     "p": 74.5,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00650335.html": {
     "p": 74.5,
@@ -864,15 +860,15 @@
    },
    "LDLC:/it-it/scheda/PB00650338.html": {
     "p": 92.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00650340.html": {
     "p": 92.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00773105.html": {
     "p": 45.5,
-    "ts": 1798771306
+    "ts": 1798800904
    }
   },
   "case_h5flow|used": {
@@ -947,10 +943,6 @@
    "Telegram @OffertebyWalterinho:OffertebyWalterinho/407#0": {
     "p": 46.28,
     "ts": 1798673412
-   },
-   "Telegram @assemblarepconline:assemblarepconline/23949#0": {
-    "p": 35.09,
-    "ts": 1796202495
    },
    "Telegram @assemblarepconline:assemblarepconline/24103#0": {
     "p": 33.11,
@@ -1226,15 +1218,15 @@
   "cooler_assassin_x120|new": {
    "LDLC:/it-it/scheda/PB00581814.html": {
     "p": 23.75,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00581815.html": {
     "p": 23.75,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00582147.html": {
     "p": 23.75,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00657094.html": {
     "p": 23.5,
@@ -1242,27 +1234,27 @@
    },
    "LDLC:/it-it/scheda/PB00664354.html": {
     "p": 22.5,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00674823.html": {
     "p": 29.75,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00674825.html": {
     "p": 29.75,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00744012.html": {
     "p": 18.75,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00746229.html": {
     "p": 17.75,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00772914.html": {
     "p": 27.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "Telegram @hardwareByToms:hardwareByToms/129401#0": {
     "p": 17.76,
@@ -1270,10 +1262,6 @@
    }
   },
   "cooler_assassin_x120|used": {
-   "Vinted:11014347517": {
-    "p": 18.55,
-    "ts": 1796202495
-   },
    "Vinted:11030890178": {
     "p": 21.7,
     "ts": 1797511914
@@ -1541,10 +1529,6 @@
    "Vinted:10941453056": {
     "p": 399.7,
     "ts": 1796629191
-   },
-   "Vinted:11043956152": {
-    "p": 368.2,
-    "ts": 1796191832
    },
    "Vinted:11047655408": {
     "p": 399.7,
@@ -2000,31 +1984,31 @@
   "gpu_9060xt_16gb|new": {
    "LDLC:/it-it/scheda/PB00686368.html": {
     "p": 1146.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00686662.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00686670.html": {
     "p": 1097.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00686673.html": {
     "p": 1107.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00686684.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00686694.html": {
     "p": 1058.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00686779.html": {
     "p": 1048.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00690930.html": {
     "p": 881.95,
@@ -2036,23 +2020,23 @@
    },
    "LDLC:/it-it/scheda/PB00715130.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00725788.html": {
     "p": 969.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00749585.html": {
     "p": 1126.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00752016.html": {
     "p": 1126.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00753116.html": {
     "p": 1089.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00753262.html": {
     "p": 996.95,
@@ -2060,7 +2044,7 @@
    },
    "LDLC:/it-it/scheda/PB00764826.html": {
     "p": 1371.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "Telegram @essedihardware_offerte:essedihardware_offerte/69067#0": {
     "p": 569.99,
@@ -2432,10 +2416,6 @@
     "p": 368.2,
     "ts": 1796218456
    },
-   "Vinted:10750225444": {
-    "p": 368.2,
-    "ts": 1796202495
-   },
    "Vinted:10758348255": {
     "p": 368.2,
     "ts": 1796218456
@@ -2492,10 +2472,6 @@
     "p": 368.2,
     "ts": 1796218456
    },
-   "Vinted:11054864454": {
-    "p": 310.45,
-    "ts": 1796191832
-   },
    "Vinted:11057051413": {
     "p": 368.2,
     "ts": 1796218456
@@ -2503,10 +2479,6 @@
    "Vinted:11057743906": {
     "p": 357.7,
     "ts": 1796218456
-   },
-   "Vinted:8015675856": {
-    "p": 294.7,
-    "ts": 1796183749
    },
    "Vinted:9382855000": {
     "p": 305.2,
@@ -2656,10 +2628,6 @@
     "p": 200.2,
     "ts": 1796218456
    },
-   "Vinted:11039015990": {
-    "p": 210.7,
-    "ts": 1796191832
-   },
    "Vinted:11043601020": {
     "p": 200.2,
     "ts": 1796218456
@@ -2723,10 +2691,6 @@
    "Wallapop:36e5q95gov6d": {
     "p": 200.0,
     "ts": 1796218456
-   },
-   "Wallapop:pj948dpqwk6e": {
-    "p": 180.0,
-    "ts": 1796183749
    },
    "Wallapop:pzpk4om7wkj3": {
     "p": 200.0,
@@ -2930,10 +2894,6 @@
     "p": 300.0,
     "ts": 1796218456
    },
-   "Wallapop:ejkmgy0dx1zx": {
-    "p": 280.0,
-    "ts": 1796183749
-   },
    "Wallapop:pj9430qpg06e": {
     "p": 300.0,
     "ts": 1796218456
@@ -2957,64 +2917,60 @@
    "Wallapop:wzvgx94pgrzl": {
     "p": 319.0,
     "ts": 1796218456
-   },
-   "Wallapop:x6qq518ev56y": {
-    "p": 150.0,
-    "ts": 1796202495
    }
   },
   "gpu_rtx_16gb|new": {
    "LDLC:/it-it/scheda/PB00676216.html": {
     "p": 1028.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00676833.html": {
     "p": 1058.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00676840.html": {
     "p": 1107.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00676842.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00677295.html": {
     "p": 1028.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00677296.html": {
     "p": 1038.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00677310.html": {
     "p": 1067.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00677312.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00677315.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00677378.html": {
     "p": 1048.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00677379.html": {
     "p": 1058.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00696207.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00698620.html": {
     "p": 1077.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00702739.html": {
     "p": 1058.95,
@@ -3026,7 +2982,7 @@
    },
    "LDLC:/it-it/scheda/PB00761500.html": {
     "p": 1023.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00765481.html": {
     "p": 969.95,
@@ -3260,10 +3216,6 @@
     "p": 263.2,
     "ts": 1796218456
    },
-   "Vinted:11034060848": {
-    "p": 263.2,
-    "ts": 1796202495
-   },
    "Vinted:11036619580": {
     "p": 210.7,
     "ts": 1796218456
@@ -3431,10 +3383,6 @@
    "Wallapop:w67vm4qeq86x": {
     "p": 250.0,
     "ts": 1796218456
-   },
-   "Wallapop:wzyrm33g9x65": {
-    "p": 220.0,
-    "ts": 1796202495
    },
    "Wallapop:xzogyeg8o4j9": {
     "p": 250.0,
@@ -3864,7 +3812,7 @@
   "i5_13500_14500|new": {
    "LDLC:/it-it/scheda/PB00587623.html": {
     "p": 310.95,
-    "ts": 1798771306
+    "ts": 1798800904
    }
   },
   "i5_13500_14500|used": {
@@ -3876,11 +3824,11 @@
   "i5_14400f|new": {
    "LDLC:/it-it/scheda/PB00587787.html": {
     "p": 184.95,
-    "ts": 1798771306
+    "ts": 1798800904
    },
    "LDLC:/it-it/scheda/PB00718915.html": {
     "p": 174.95,
-    "ts": 1798771306
+    "ts": 1798800904
    }
   },
   "i5_14400f|used": {
@@ -4514,10 +4462,6 @@
    }
   },
   "ryzen_am4_alt|used": {
-   "Vinted:10893825032": {
-    "p": 131.95,
-    "ts": 1796202495
-   },
    "Vinted:10958336038": {
     "p": 126.7,
     "ts": 1796218456
@@ -4549,10 +4493,6 @@
    "Wallapop:8z88omxo78z3": {
     "p": 110.0,
     "ts": 1796218456
-   },
-   "Wallapop:ejkm1xdl49zx": {
-    "p": 110.0,
-    "ts": 1796191832
    },
    "Wallapop:ejkmglgr4pzx": {
     "p": 100.0,
@@ -4603,8 +4543,8 @@
   }
  },
  "meta": {
-  "heartbeat": "2026-12-31",
-  "last_run": "2027-01-01T03:40:44+01:00"
+  "heartbeat": "2027-01-01",
+  "last_run": "2027-01-01T11:54:02+01:00"
  },
  "recent_alerts": {
   "bonus_ddr5_32gb|new": {
@@ -4672,7 +4612,6 @@
   "0bac0e43adb85216": 1796218456,
   "0c056663baf08fad": 1797593974,
   "0c06f8dfdb93ad39": 1796218456,
-  "0c1382419c2b2876": 1796183749,
   "0c96def3432524b5": 1797936546,
   "0d571515ccf1c371": 1798484049,
   "0e070e2ec771bc1d": 1796587012,
@@ -4851,7 +4790,6 @@
   "37d2984e89b302b3": 1796842944,
   "38cd091e38f181cb": 1796536839,
   "391761f29f03a7c0": 1796514425,
-  "395c152fee9ebfd0": 1796202495,
   "39b6bc6dbd5ba8fe": 1796957639,
   "39bb038d6bc00de1": 1797373054,
   "39fd662b008db735": 1798566787,
@@ -4893,9 +4831,7 @@
   "42f69a8594843565": 1796220977,
   "430b9b5a3466b2a1": 1797525826,
   "43364e7aaedbe9b6": 1797908015,
-  "436de5495e93e3bc": 1796191832,
   "437e5e7580902ce7": 1798389193,
-  "43e30da97913daf2": 1796202495,
   "4406d2d997be944b": 1796398955,
   "4428e962ae5026fd": 1796220977,
   "449fc20cdc668f1a": 1796218456,
@@ -4951,7 +4887,6 @@
   "538a747ead1ab398": 1796415335,
   "54eb4e4140ecd523": 1796575842,
   "552c7c0b3ad7042e": 1796659882,
-  "55435cb59c255088": 1796202495,
   "55cbce5bd93a2c26": 1796220977,
   "5685b752d8b2be9c": 1797087026,
   "56c9b7461fe0f6fd": 1796673795,
@@ -5006,7 +4941,6 @@
   "6271f000ae718ad4": 1796220977,
   "62772f52c729af07": 1796220977,
   "627c2ae86458ea63": 1796916313,
-  "62eff8e87de10ec7": 1796202495,
   "63298173b5d6c2aa": 1796220977,
   "633bbd355edfcb26": 1796813492,
   "6429b2c28a45ac7a": 1796220977,
@@ -5505,7 +5439,6 @@
   "e26e3180bee9d3e7": 1796210416,
   "e2bb49a1c6e2578e": 1796560083,
   "e301ca21c70acabf": 1797797070,
-  "e33b1b8fd738eb72": 1796191832,
   "e3413103697d274a": 1796241502,
   "e378afc5f6ca7f1d": 1796220977,
   "e3aaa8c0a6e09dcb": 1797511914,
@@ -5558,14 +5491,13 @@
   "ef7cc58bf5aaac27": 1796220976,
   "efcbc619ef62f46b": 1797429479,
   "f03b4175059fa108": 1797731297,
-  "f03f1255b1971886": 1796202495,
   "f0897df732fe1461": 1796767186,
   "f10fe15474a9a897": 1796629191,
   "f14c8eb153cbd02e": 1796590386,
   "f190e23dfc134869": 1797178023,
   "f1910045094f0a73": 1797091611,
-  "f1b418f8c585552d": 1796202495,
   "f1b8b3fc2c19d6b2": 1798677517,
+  "f1d660719aa88905": 1798800904,
   "f20e4a3312ae63ff": 1796220977,
   "f21e1ee347d626d2": 1797414907,
   "f2203b7749134cb5": 1796220977,
@@ -5624,25 +5556,25 @@
  },
  "tg_last": {
   "MTTVIDEO": 70894,
-  "MVOfferte": 22582,
-  "OffertebyWalterinho": 415,
-  "SalottoTech": 325288,
+  "MVOfferte": 22586,
+  "OffertebyWalterinho": 419,
+  "SalottoTech": 325303,
   "andreagaleazzi": 7905,
-  "assemblarepconline": 24263,
-  "bestbuyHD": 73710,
+  "assemblarepconline": 24295,
+  "bestbuyHD": 73716,
   "bombeofferte": 4524,
-  "codici_sconto": 48370,
-  "essedihardware_offerte": 69549,
+  "codici_sconto": 48374,
+  "essedihardware_offerte": 69552,
   "gizdeals": 207621,
-  "hardwareByToms": 130210,
-  "offerteByToms": 147423,
+  "hardwareByToms": 130220,
+  "offerteByToms": 147426,
   "offertepcgaming": 29661,
   "offertesmartworld": 32243,
   "prezziimpossibili": 3208,
-  "prezzitech": 47478,
-  "prodigeekOfferte": 28531,
-  "prophecytechofferte": 53473,
+  "prezzitech": 47501,
+  "prodigeekOfferte": 28533,
+  "prophecytechofferte": 53475,
   "trackdrop": 6195,
-  "vereoffertetech": 59094
+  "vereoffertetech": 59096
  }
 }
